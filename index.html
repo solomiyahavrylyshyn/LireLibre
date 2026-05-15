@@ -9,9 +9,36 @@
   body { background: #e5e5e5; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: -apple-system, sans-serif; }
 
   .phone {
+    --bg: #fff;
+    --bg2: #f7f7f7;
+    --bg3: #f5f5f5;
+    --border: #f0f0f0;
+    --border2: #f5f5f5;
+    --text: #222;
+    --text2: #999;
+    --text3: #666;
+    --chip-bg: #f0f0f0;
+    --chip-color: #333;
+    --card-bg: #f7f7f7;
+  }
+  .phone.dark {
+    --bg: #121212;
+    --bg2: #1e1e1e;
+    --bg3: #1a1a1a;
+    --border: #2a2a2a;
+    --border2: #2a2a2a;
+    --text: #e0e0e0;
+    --text2: #666;
+    --text3: #888;
+    --chip-bg: #1e1e1e;
+    --chip-color: #aaa;
+    --card-bg: #1e1e1e;
+  }
+
+  .phone {
     width: 375px;
     height: 812px;
-    background: #fff;
+    background: var(--bg);
     border-radius: 40px;
     overflow: hidden;
     position: relative;
@@ -20,7 +47,7 @@
     flex-direction: column;
   }
 
-  .screen { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+  .screen { display: none; flex: 1; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); }
   .screen.active { display: flex; }
 
   /* Status bar */
@@ -43,10 +70,11 @@
     align-items: center;
     padding: 0 16px;
     gap: 12px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--border);
     flex-shrink: 0;
+    background: var(--bg);
   }
-  .top-bar h1 { font-size: 18px; font-weight: 700; flex: 1; }
+  .top-bar h1 { font-size: 18px; font-weight: 700; flex: 1; color: var(--text); }
   .top-bar .back { font-size: 14px; color: #5C6BC0; cursor: pointer; }
   .top-bar .action { font-size: 13px; color: #5C6BC0; cursor: pointer; }
 
@@ -54,9 +82,10 @@
   .bottom-nav {
     height: 82px;
     display: flex;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid var(--border);
     flex-shrink: 0;
     padding-bottom: 20px;
+    background: var(--bg);
   }
   .nav-item {
     flex: 1;
@@ -67,18 +96,18 @@
     gap: 4px;
     cursor: pointer;
     font-size: 10px;
-    color: #999;
+    color: var(--text2);
   }
   .nav-item.active { color: #5C6BC0; }
   .nav-item .icon { font-size: 22px; }
 
   /* Content area */
-  .content { flex: 1; overflow-y: auto; padding: 16px; }
+  .content { flex: 1; overflow-y: auto; padding: 16px; background: var(--bg); }
 
   /* Cards */
   .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .book-card {
-    background: #f7f7f7;
+    background: var(--card-bg);
     border-radius: 12px;
     overflow: hidden;
     cursor: pointer;
@@ -111,8 +140,8 @@
   }
   .book-progress-fill { height: 100%; background: #5C6BC0; }
   .book-info { padding: 10px; }
-  .book-title { font-size: 13px; font-weight: 600; }
-  .book-author { font-size: 11px; color: #999; margin-top: 2px; }
+  .book-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .book-author { font-size: 11px; color: var(--text2); margin-top: 2px; }
 
   /* List items */
   .list-item {
@@ -120,39 +149,39 @@
     align-items: center;
     gap: 12px;
     padding: 14px 0;
-    border-bottom: 1px solid #f5f5f5;
+    border-bottom: 1px solid var(--border2);
     cursor: pointer;
   }
   .list-item-icon { font-size: 28px; }
   .list-item-body { flex: 1; }
-  .list-item-title { font-size: 14px; font-weight: 500; }
+  .list-item-title { font-size: 14px; font-weight: 500; color: var(--text); }
   .list-item-sub { font-size: 12px; color: #999; margin-top: 2px; }
   .list-item-right { font-size: 12px; color: #ccc; }
 
   /* Word cards */
   .word-card {
-    background: #f7f7f7;
+    background: var(--card-bg);
     border-radius: 12px;
     padding: 14px;
     margin-bottom: 12px;
     cursor: pointer;
   }
-  .word-card .word { font-size: 16px; font-weight: 700; }
+  .word-card .word { font-size: 16px; font-weight: 700; color: var(--text); }
   .word-card .translation { font-size: 14px; color: #5C6BC0; margin-top: 4px; }
-  .word-card .context { font-size: 12px; color: #999; margin-top: 6px; font-style: italic; }
-  .word-card .tag { font-size: 10px; color: #aaa; margin-top: 6px; }
+  .word-card .context { font-size: 12px; color: var(--text2); margin-top: 6px; font-style: italic; }
+  .word-card .tag { font-size: 10px; color: var(--text2); margin-top: 6px; }
 
   /* Quote cards */
   .quote-card {
     border-left: 3px solid #5C6BC0;
     padding: 12px 14px;
     margin-bottom: 12px;
-    background: #f9f8ff;
+    background: var(--bg2);
     border-radius: 0 10px 10px 0;
     cursor: pointer;
   }
-  .quote-card .text { font-size: 14px; line-height: 1.6; font-style: italic; }
-  .quote-card .meta { font-size: 11px; color: #999; margin-top: 8px; }
+  .quote-card .text { font-size: 14px; line-height: 1.6; font-style: italic; color: var(--text); }
+  .quote-card .meta { font-size: 11px; color: var(--text2); margin-top: 8px; }
 
   /* Highlight items */
   .highlight-item {
@@ -170,17 +199,17 @@
 
   /* Settings */
   .settings-section { margin-bottom: 24px; }
-  .settings-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 600; }
+  .settings-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 600; }
   .settings-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 14px 0;
-    border-bottom: 1px solid #f5f5f5;
+    border-bottom: 1px solid var(--border2);
     cursor: pointer;
   }
-  .settings-item span { font-size: 15px; }
-  .settings-item .val { font-size: 14px; color: #999; }
+  .settings-item span { font-size: 15px; color: var(--text); }
+  .settings-item .val { font-size: 14px; color: var(--text2); }
   .toggle {
     width: 44px;
     height: 26px;
@@ -221,11 +250,11 @@
 
   /* Search bar */
   .search-bar {
-    background: #f5f5f5;
+    background: var(--bg2);
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 14px;
-    color: #999;
+    color: var(--text2);
     margin-bottom: 16px;
   }
 
@@ -271,7 +300,8 @@
     overflow-y: auto;
     font-size: 16px;
     line-height: 1.9;
-    color: #222;
+    color: var(--text);
+    background: var(--bg);
   }
   .reader-content p { margin-bottom: 18px; }
   .reader-highlight { background: #FFF9C4; border-radius: 3px; }
@@ -281,10 +311,11 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid var(--border);
     font-size: 12px;
-    color: #999;
+    color: var(--text2);
     flex-shrink: 0;
+    background: var(--bg);
   }
   .reader-top {
     height: 52px;
@@ -292,8 +323,9 @@
     align-items: center;
     padding: 0 16px;
     gap: 12px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--border);
     flex-shrink: 0;
+    background: var(--bg);
   }
   .reader-top .chapter { flex: 1; font-size: 13px; color: #666; text-align: center; }
 
@@ -308,13 +340,13 @@
   }
   .overlay.active { display: flex; }
   .sheet {
-    background: #fff;
+    background: var(--bg);
     border-radius: 20px 20px 0 0;
     padding: 20px;
     width: 100%;
   }
   .sheet-handle { width: 36px; height: 4px; background: #e0e0e0; border-radius: 2px; margin: 0 auto 16px; }
-  .sheet-word { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .sheet-word { font-size: 22px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
   .sheet-transcr { font-size: 13px; color: #999; margin-bottom: 8px; }
   .sheet-translate { font-size: 18px; color: #5C6BC0; font-weight: 600; margin-bottom: 12px; }
   .sheet-context { font-size: 13px; color: #666; font-style: italic; margin-bottom: 16px; }
@@ -387,18 +419,18 @@
   .dot.active { background: #5C6BC0; width: 24px; border-radius: 4px; }
 
   /* Book detail */
-  .book-detail-hero { background: #f5f5f5; padding: 24px 20px; display: flex; gap: 16px; }
+  .book-detail-hero { background: var(--bg3); padding: 24px 20px; display: flex; gap: 16px; }
   .book-detail-cover { width: 90px; height: 130px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 36px; flex-shrink: 0; }
   .book-detail-meta { flex: 1; }
-  .book-detail-title { font-size: 17px; font-weight: 700; line-height: 1.3; }
-  .book-detail-author { font-size: 13px; color: #666; margin-top: 4px; }
+  .book-detail-title { font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--text); }
+  .book-detail-author { font-size: 13px; color: var(--text3); margin-top: 4px; }
   .book-detail-badges { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
   .badge { font-size: 10px; padding: 3px 8px; border-radius: 20px; background: #e0e0e0; color: #555; }
   .badge.pro { background: #5C6BC0; color: #fff; }
   .progress-bar { height: 4px; background: #e0e0e0; border-radius: 2px; margin-top: 12px; }
   .progress-fill { height: 100%; background: #5C6BC0; border-radius: 2px; }
 
-  .section-header { font-size: 13px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 10px; }
+  .section-header { font-size: 13px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 10px; }
 
   /* Pro badge */
   .pro-badge { display: inline-block; font-size: 9px; background: #5C6BC0; color: #fff; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
@@ -447,7 +479,7 @@
   .toast.active { display: block; }
 
   .chips { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-  .chip { padding: 6px 14px; border-radius: 20px; font-size: 13px; background: #f0f0f0; cursor: pointer; border: none; }
+  .chip { padding: 6px 14px; border-radius: 20px; font-size: 13px; background: var(--chip-bg); color: var(--chip-color); cursor: pointer; border: none; }
   .chip.active { background: #5C6BC0; color: #fff; }
 
   .word-tap {
@@ -1011,7 +1043,10 @@
       </div>
       <div class="settings-section">
         <div class="settings-label">Вигляд</div>
-        <div class="settings-item"><span>🎨 Тема</span><span class="val">Light</span></div>
+        <div class="settings-item" id="theme-row" onclick="setTheme()" style="cursor:pointer;">
+          <span>🎨 Тема</span>
+          <span id="theme-label" style="font-size:14px;color:#5C6BC0;font-weight:600;">☀️ Light →</span>
+        </div>
         <div class="settings-item"><span>🌐 Мова інтерфейсу</span><span class="val">Українська</span></div>
         <div class="settings-item"><span>🔤 Мова перекладу</span><span class="val">Українська</span></div>
       </div>
@@ -1234,6 +1269,14 @@
     selFloat.classList.remove('active');
     window.getSelection().removeAllRanges();
     showToast('Цитату збережено до цитатника ✓');
+  }
+
+  // ── Theme toggle ──
+  let isDark = false;
+  function setTheme() {
+    isDark = !isDark;
+    document.querySelector('.phone').classList.toggle('dark', isDark);
+    document.getElementById('theme-label').textContent = isDark ? '🌙 Dark →' : '☀️ Light →';
   }
 
   function showToast(msg) {
