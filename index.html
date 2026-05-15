@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>LireLibre — Prototype</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #e5e5e5; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: -apple-system, sans-serif; }
+
+  .phone {
+    width: 375px;
+    height: 812px;
+    background: #fff;
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+  .screen.active { display: flex; }
+
+  /* Status bar */
+  .status-bar {
+    height: 44px;
+    background: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* Top bar */
+  .top-bar {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    flex-shrink: 0;
+  }
+  .top-bar h1 { font-size: 18px; font-weight: 700; flex: 1; }
+  .top-bar .back { font-size: 14px; color: #5C6BC0; cursor: pointer; }
+  .top-bar .action { font-size: 13px; color: #5C6BC0; cursor: pointer; }
+
+  /* Bottom nav */
+  .bottom-nav {
+    height: 82px;
+    display: flex;
+    border-top: 1px solid #f0f0f0;
+    flex-shrink: 0;
+    padding-bottom: 20px;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 10px;
+    color: #999;
+  }
+  .nav-item.active { color: #5C6BC0; }
+  .nav-item .icon { font-size: 22px; }
+
+  /* Content area */
+  .content { flex: 1; overflow-y: auto; padding: 16px; }
+
+  /* Cards */
+  .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .book-card {
+    background: #f7f7f7;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .book-cover {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+  }
+  .book-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .book-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #ddd;
+  }
+  .book-progress-fill { height: 100%; background: #5C6BC0; }
+  .book-info { padding: 10px; }
+  .book-title { font-size: 13px; font-weight: 600; }
+  .book-author { font-size: 11px; color: #999; margin-top: 2px; }
+
+  /* List items */
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f5f5f5;
+    cursor: pointer;
+  }
+  .list-item-icon { font-size: 28px; }
+  .list-item-body { flex: 1; }
+  .list-item-title { font-size: 14px; font-weight: 500; }
+  .list-item-sub { font-size: 12px; color: #999; margin-top: 2px; }
+  .list-item-right { font-size: 12px; color: #ccc; }
+
+  /* Word cards */
+  .word-card {
+    background: #f7f7f7;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .word-card .word { font-size: 16px; font-weight: 700; }
+  .word-card .translation { font-size: 14px; color: #5C6BC0; margin-top: 4px; }
+  .word-card .context { font-size: 12px; color: #999; margin-top: 6px; font-style: italic; }
+  .word-card .tag { font-size: 10px; color: #aaa; margin-top: 6px; }
+
+  /* Quote cards */
+  .quote-card {
+    border-left: 3px solid #5C6BC0;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #f9f8ff;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+  }
+  .quote-card .text { font-size: 14px; line-height: 1.6; font-style: italic; }
+  .quote-card .meta { font-size: 11px; color: #999; margin-top: 8px; }
+
+  /* Highlight items */
+  .highlight-item {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .highlight-item .text { font-size: 14px; line-height: 1.6; }
+  .highlight-item .meta { font-size: 11px; color: #888; margin-top: 6px; }
+  .hl-yellow { background: #FFF9C4; }
+  .hl-green { background: #C8F7C5; }
+  .hl-blue { background: #BBDEFB; }
+  .hl-pink { background: #FCE4EC; }
+
+  /* Settings */
+  .settings-section { margin-bottom: 24px; }
+  .settings-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 600; }
+  .settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #f5f5f5;
+    cursor: pointer;
+  }
+  .settings-item span { font-size: 15px; }
+  .settings-item .val { font-size: 14px; color: #999; }
+  .toggle {
+    width: 44px;
+    height: 26px;
+    background: #5C6BC0;
+    border-radius: 13px;
+    position: relative;
+  }
+  .toggle::after {
+    content: '';
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    right: 2px;
+  }
+  .toggle.off { background: #ddd; }
+  .toggle.off::after { right: auto; left: 2px; }
+
+  /* FAB */
+  .fab {
+    position: absolute;
+    bottom: 100px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    background: #5C6BC0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(92,107,192,0.4);
+  }
+
+  /* Search bar */
+  .search-bar {
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 16px;
+  }
+
+  /* Auth screens */
+  .auth-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 24px 40px;
+    justify-content: center;
+  }
+  .auth-logo { font-size: 36px; font-weight: 800; color: #5C6BC0; margin-bottom: 8px; }
+  .auth-sub { font-size: 14px; color: #999; margin-bottom: 40px; }
+  .auth-input {
+    border: 1.5px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    margin-bottom: 12px;
+    width: 100%;
+    outline: none;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .btn-primary { background: #5C6BC0; color: #fff; }
+  .btn-secondary { background: #f5f5f5; color: #333; }
+  .btn-outline { background: transparent; border: 1.5px solid #e0e0e0; color: #333; }
+  .auth-link { text-align: center; font-size: 14px; color: #5C6BC0; cursor: pointer; margin-top: 8px; }
+  .auth-divider { text-align: center; color: #ccc; font-size: 13px; margin: 16px 0; }
+
+  /* Reader screen */
+  .reader-content {
+    flex: 1;
+    padding: 24px 20px;
+    overflow-y: auto;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #222;
+  }
+  .reader-content p { margin-bottom: 18px; }
+  .reader-highlight { background: #FFF9C4; border-radius: 3px; }
+  .reader-bottom {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 12px;
+    color: #999;
+    flex-shrink: 0;
+  }
+  .reader-top {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    flex-shrink: 0;
+  }
+  .reader-top .chapter { flex: 1; font-size: 13px; color: #666; text-align: center; }
+
+  /* Popup / sheet */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 10;
+    display: none;
+    align-items: flex-end;
+  }
+  .overlay.active { display: flex; }
+  .sheet {
+    background: #fff;
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    width: 100%;
+  }
+  .sheet-handle { width: 36px; height: 4px; background: #e0e0e0; border-radius: 2px; margin: 0 auto 16px; }
+  .sheet-word { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .sheet-transcr { font-size: 13px; color: #999; margin-bottom: 8px; }
+  .sheet-translate { font-size: 18px; color: #5C6BC0; font-weight: 600; margin-bottom: 12px; }
+  .sheet-context { font-size: 13px; color: #666; font-style: italic; margin-bottom: 16px; }
+  .sheet-actions { display: flex; gap: 10px; }
+  .sheet-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Selection toolbar */
+  .sel-toolbar {
+    position: absolute;
+    top: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    border-radius: 10px;
+    display: none;
+    gap: 2px;
+    z-index: 11;
+    overflow: hidden;
+  }
+  .sel-toolbar.active { display: flex; }
+  .sel-btn { padding: 10px 14px; color: #fff; font-size: 12px; cursor: pointer; border-right: 1px solid #444; }
+  .sel-btn:last-child { border-right: none; }
+
+  /* Stats */
+  .stat-card {
+    background: #f7f7f7;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .stat-row { display: flex; gap: 12px; margin-bottom: 12px; }
+  .stat-box { flex: 1; background: #f0f0f0; border-radius: 12px; padding: 14px; text-align: center; }
+  .stat-box .num { font-size: 24px; font-weight: 700; color: #5C6BC0; }
+  .stat-box .lbl { font-size: 11px; color: #999; margin-top: 4px; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 60px; margin-top: 8px; }
+  .bar { flex: 1; background: #5C6BC0; border-radius: 4px 4px 0 0; opacity: 0.7; }
+  .bar.today { opacity: 1; }
+
+  /* Paywall */
+  .paywall { flex: 1; display: flex; flex-direction: column; padding: 24px; overflow-y: auto; }
+  .paywall-hero { text-align: center; padding: 20px 0; }
+  .paywall-icon { font-size: 48px; }
+  .paywall-title { font-size: 22px; font-weight: 800; margin-top: 12px; }
+  .paywall-sub { font-size: 14px; color: #999; margin-top: 6px; }
+  .feature-list { margin: 20px 0; }
+  .feature-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: 14px; }
+  .feature-item .check { color: #5C6BC0; font-size: 18px; }
+  .plan-cards { display: flex; gap: 10px; margin: 16px 0; }
+  .plan-card { flex: 1; border: 2px solid #e0e0e0; border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; }
+  .plan-card.selected { border-color: #5C6BC0; background: #f0f2ff; }
+  .plan-card .plan-period { font-size: 13px; color: #666; }
+  .plan-card .plan-price { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .plan-card .plan-note { font-size: 10px; color: #5C6BC0; margin-top: 4px; }
+
+  /* Onboarding */
+  .onboard { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; text-align: center; }
+  .onboard-icon { font-size: 64px; margin-bottom: 24px; }
+  .onboard-title { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .onboard-text { font-size: 15px; color: #666; line-height: 1.6; margin-bottom: 40px; }
+  .dots { display: flex; gap: 8px; margin-bottom: 32px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #e0e0e0; }
+  .dot.active { background: #5C6BC0; width: 24px; border-radius: 4px; }
+
+  /* Book detail */
+  .book-detail-hero { background: #f5f5f5; padding: 24px 20px; display: flex; gap: 16px; }
+  .book-detail-cover { width: 90px; height: 130px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 36px; flex-shrink: 0; }
+  .book-detail-meta { flex: 1; }
+  .book-detail-title { font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .book-detail-author { font-size: 13px; color: #666; margin-top: 4px; }
+  .book-detail-badges { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { font-size: 10px; padding: 3px 8px; border-radius: 20px; background: #e0e0e0; color: #555; }
+  .badge.pro { background: #5C6BC0; color: #fff; }
+  .progress-bar { height: 4px; background: #e0e0e0; border-radius: 2px; margin-top: 12px; }
+  .progress-fill { height: 100%; background: #5C6BC0; border-radius: 2px; }
+
+  .section-header { font-size: 13px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 10px; }
+
+  /* Pro badge */
+  .pro-badge { display: inline-block; font-size: 9px; background: #5C6BC0; color: #fff; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+
+  /* Free counter */
+  .free-counter { background: #FFF3E0; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .free-counter span { font-size: 13px; color: #E65100; }
+  .free-counter button { font-size: 12px; color: #5C6BC0; background: none; border: none; cursor: pointer; font-weight: 600; }
+
+  /* Floating save-quote button */
+  .sel-float {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #5C6BC0;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(92,107,192,0.45);
+    white-space: nowrap;
+  }
+  .sel-float.active { display: block; }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: #fff;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 13px;
+    display: none;
+    z-index: 30;
+    white-space: nowrap;
+  }
+  .toast.active { display: block; }
+
+  .chips { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip { padding: 6px 14px; border-radius: 20px; font-size: 13px; background: #f0f0f0; cursor: pointer; border: none; }
+  .chip.active { background: #5C6BC0; color: #fff; }
+
+  .word-tap {
+    cursor: pointer;
+    border-bottom: 1.5px dotted #5C6BC0;
+    color: inherit;
+  }
+  .word-tap:hover { background: #EEF0FF; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- ══ SCREEN: SPLASH ══ -->
+  <div class="screen active" id="screen-splash" style="background:#5C6BC0; align-items:center; justify-content:center; flex-direction:column;">
+    <div style="font-size:42px;font-weight:900;color:#fff;letter-spacing:-1px;">LireLibre</div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.7);margin-top:8px;">Читай. Вчи. Зберігай.</div>
+    <div onclick="go('screen-welcome')" style="margin-top:60px;background:#fff;color:#5C6BC0;padding:16px 48px;border-radius:16px;font-weight:700;font-size:16px;cursor:pointer;">Почати</div>
+  </div>
+
+  <!-- ══ SCREEN: WELCOME ══ -->
+  <div class="screen" id="screen-welcome" style="flex-direction:column;">
+    <div class="auth-screen">
+      <div class="auth-logo">LireLibre</div>
+      <div class="auth-sub">Ваша особиста читальня</div>
+      <button class="btn btn-primary" onclick="go('screen-signup')">Створити акаунт</button>
+      <button class="btn btn-outline" onclick="go('screen-login')">Увійти</button>
+      <div class="auth-divider">або</div>
+      <button class="btn btn-secondary">🍎 Sign in with Apple</button>
+      <button class="btn btn-secondary">🔵 Sign in with Google</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: SIGN UP ══ -->
+  <div class="screen" id="screen-signup" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-welcome')">← Назад</span>
+      <h1>Реєстрація</h1>
+    </div>
+    <div class="auth-screen" style="padding-top:24px;">
+      <input class="auth-input" placeholder="Email" type="email">
+      <input class="auth-input" placeholder="Пароль" type="password">
+      <input class="auth-input" placeholder="Підтвердити пароль" type="password">
+      <button class="btn btn-primary" onclick="go('screen-onboard-1')" style="margin-top:8px;">Зареєструватися</button>
+      <div class="auth-link" onclick="go('screen-login')">Вже є акаунт? Увійти</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: LOGIN ══ -->
+  <div class="screen" id="screen-login" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-welcome')">← Назад</span>
+      <h1>Вхід</h1>
+    </div>
+    <div class="auth-screen" style="padding-top:24px;">
+      <input class="auth-input" placeholder="Email" type="email">
+      <input class="auth-input" placeholder="Пароль" type="password">
+      <button class="btn btn-primary" onclick="go('screen-library')" style="margin-top:8px;">Увійти</button>
+      <div class="auth-link" onclick="go('screen-signup')">Немає акаунту? Зареєструватися</div>
+      <div class="auth-link" style="color:#999;margin-top:6px;">Забули пароль?</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: ONBOARD 1 ══ -->
+  <div class="screen" id="screen-onboard-1" style="flex-direction:column;">
+    <div class="onboard">
+      <div class="onboard-icon">📖</div>
+      <div class="onboard-title">Читайте у своєму темпі</div>
+      <div class="onboard-text">EPUB, PDF, FB2, MOBI, TXT, DOCX — усі формати в одному місці з синхронізацією між пристроями.</div>
+      <div class="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <button class="btn btn-primary" onclick="go('screen-onboard-2')">Далі</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: ONBOARD 2 ══ -->
+  <div class="screen" id="screen-onboard-2" style="flex-direction:column;">
+    <div class="onboard">
+      <div class="onboard-icon">🔤</div>
+      <div class="onboard-title">Перекладайте миттєво</div>
+      <div class="onboard-text">Тапніть на слово — отримайте переклад, транскрипцію і приклади. Офлайн-словник завжди під рукою.</div>
+      <div class="dots">
+        <div class="dot"></div>
+        <div class="dot active"></div>
+        <div class="dot"></div>
+      </div>
+      <button class="btn btn-primary" onclick="go('screen-onboard-3')">Далі</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: ONBOARD 3 ══ -->
+  <div class="screen" id="screen-onboard-3" style="flex-direction:column;">
+    <div class="onboard">
+      <div class="onboard-icon">✨</div>
+      <div class="onboard-title">Зберігайте найкраще</div>
+      <div class="onboard-text">Словник, цитати, нотатки — усе зберігається і синхронізується. Ваша бібліотека знань завжди з вами.</div>
+      <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot active"></div>
+      </div>
+      <button class="btn btn-primary" onclick="go('screen-library')">Почати читати</button>
+      <div class="auth-link" style="margin-top:8px;color:#999;" onclick="go('screen-library')">Пропустити</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: LIBRARY ══ -->
+  <div class="screen" id="screen-library" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <h1>Бібліотека</h1>
+      <span class="action">☰</span>
+    </div>
+    <div class="content">
+      <div class="search-bar">🔍 Пошук книг...</div>
+      <div class="free-counter">
+        <span>📚 3 з 5 книг (Free)</span>
+        <button onclick="go('screen-paywall')">Перейти на Pro →</button>
+      </div>
+      <div class="chips" id="lib-chips">
+        <button class="chip active" onclick="filterBooks('all', this)">Всі</button>
+        <button class="chip" onclick="filterBooks('reading', this)">Читаю</button>
+        <button class="chip" onclick="filterBooks('done', this)">Прочитано</button>
+      </div>
+      <div class="book-grid" id="book-grid">
+        <div class="book-card" data-status="reading" data-format="epub" onclick="go('screen-book-detail')">
+          <div class="book-cover" style="background:#E8EAF6;">📗<span class="book-badge">EPUB</span><div class="book-progress"><div class="book-progress-fill" style="width:65%"></div></div></div>
+          <div class="book-info"><div class="book-title">Земля</div><div class="book-author">О. Кобилянська</div></div>
+        </div>
+        <div class="book-card" data-status="reading" data-format="pdf" onclick="go('screen-book-detail-franko')">
+          <div class="book-cover" style="background:#FCE4EC;">📕<span class="book-badge">PDF</span><div class="book-progress"><div class="book-progress-fill" style="width:30%"></div></div></div>
+          <div class="book-info"><div class="book-title">Захар Беркут</div><div class="book-author">І. Франко</div></div>
+        </div>
+        <div class="book-card" data-status="done" data-format="fb2" onclick="go('screen-book-detail-lisova')">
+          <div class="book-cover" style="background:#E0F7FA;">📘<span class="book-badge">FB2</span><div class="book-progress"><div class="book-progress-fill" style="width:100%"></div></div></div>
+          <div class="book-info"><div class="book-title">Лісова пісня</div><div class="book-author">Леся Українка</div></div>
+        </div>
+        <div class="book-card" data-status="done" data-format="epub" onclick="go('screen-book-detail-eng')">
+          <div class="book-cover" style="background:#F3E5F5;">📙<span class="book-badge">EPUB</span><div class="book-progress"><div class="book-progress-fill" style="width:100%"></div></div></div>
+          <div class="book-info"><div class="book-title">The Forest Song</div><div class="book-author">Lesya Ukrainka</div></div>
+        </div>
+        <div class="book-card" id="add-book-card" style="border: 2px dashed #e0e0e0; background:transparent; align-items:center; justify-content:center; height:190px; cursor:pointer;" onclick="go('screen-import')">
+          <div style="text-align:center;color:#ccc;padding:20px;"><div style="font-size:32px;">+</div><div style="font-size:13px;margin-top:8px;">Додати книгу</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fab" onclick="go('screen-import')">+</div>
+    <div class="bottom-nav">
+      <div class="nav-item active" onclick="go('screen-library')"><span class="icon">📚</span>Бібліотека</div>
+      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>Словник</div>
+      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>Цитати</div>
+      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>Налаштування</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: BOOK DETAIL ══ -->
+  <div class="screen" id="screen-book-detail" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-library')">← Бібліотека</span>
+      <span class="action">⋯</span>
+    </div>
+    <div style="overflow-y:auto;flex:1;">
+      <div class="book-detail-hero">
+        <div class="book-detail-cover">📗</div>
+        <div class="book-detail-meta">
+          <div class="book-detail-title">Земля</div>
+          <div class="book-detail-author">Ольга Кобилянська</div>
+          <div class="book-detail-badges">
+            <span class="badge">EPUB</span>
+            <span class="badge">UK</span>
+            <span class="badge">1.2 MB</span>
+          </div>
+          <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" style="width:65%"></div></div>
+          <div style="font-size:11px;color:#999;margin-top:5px;">65% • ~2 год 20 хв залишилось</div>
+        </div>
+      </div>
+      <div style="padding:16px;">
+        <button class="btn btn-primary" onclick="go('screen-reader')">▶ Продовжити читання</button>
+        <div class="section-header">З цієї книги</div>
+        <div class="list-item" onclick="go('screen-highlights')">
+          <span class="list-item-icon">🖊️</span>
+          <div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">8 виділень</div></div>
+          <span class="list-item-right">›</span>
+        </div>
+        <div class="list-item" onclick="go('screen-notes')">
+          <span class="list-item-icon">📝</span>
+          <div class="list-item-body"><div class="list-item-title">Нотатки</div><div class="list-item-sub">3 нотатки</div></div>
+          <span class="list-item-right">›</span>
+        </div>
+        <div class="list-item" onclick="go('screen-quotes')">
+          <span class="list-item-icon">💬</span>
+          <div class="list-item-body"><div class="list-item-title">Цитати</div><div class="list-item-sub">5 цитат</div></div>
+          <span class="list-item-right">›</span>
+        </div>
+        <div class="list-item" onclick="go('screen-dictionary')">
+          <span class="list-item-icon">🔤</span>
+          <div class="list-item-body"><div class="list-item-title">Слова зі словника</div><div class="list-item-sub">12 слів</div></div>
+          <span class="list-item-right">›</span>
+        </div>
+        <div class="section-header">Дії</div>
+        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">Редагувати метадані</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">Поділитися файлом</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">Видалити книгу</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: READER ══ -->
+  <div class="screen" id="screen-reader" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="reader-top">
+      <span class="back" onclick="go('screen-book-detail')" style="color:#5C6BC0;font-size:14px;">←</span>
+      <span class="chapter">Розділ 3. Земля батьків</span>
+      <span style="font-size:18px;cursor:pointer;" onclick="showSheet('sheet-reader-menu')">☰</span>
+    </div>
+    <div class="reader-content" id="reader-text">
+      <p>Микола мовчав. Він дивився на <span class="reader-highlight" onclick="showSheet('sheet-word')">зоране поле</span>, що лежало перед ним широко й темно, і думав про те, що ця земля — його, батькова, дідова.</p>
+      <p>Сонце вже хилилося до обрію, і довгі тіні тягнулися по ріллі, немов чиїсь важкі руки, простягнуті в благанні.</p>
+      <p>— Земля, — прошепотів він тихо, — свята земля...</p>
+      <p><span style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;" onclick="showSheet('sheet-word')">Іванна</span> стояла трохи осторонь і мовчки дивилася на брата. Вона знала цей погляд — погляд людини, що любить землю більше за все на світі.</p>
+      <p>І ця любов була страшна своєю силою, невмолима, як сама доля.</p>
+    </div>
+    <!-- Selection toolbar (shown on text select sim) -->
+    <div class="sel-toolbar" id="sel-toolbar">
+      <div class="sel-btn" onclick="hideToolbar()">🖊 Highlight</div>
+      <div class="sel-btn" onclick="hideToolbar()">📝 Нотатка</div>
+      <div class="sel-btn" onclick="hideToolbar()">💬 Цитата</div>
+      <div class="sel-btn" onclick="hideToolbar()">🔤 Перекласти</div>
+    </div>
+    <div class="reader-bottom">
+      <span>65%</span>
+      <span>Стор. 148 з 228</span>
+      <span>~2г 20хв</span>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: BOOK DETAIL — ФРАНКО ══ -->
+  <div class="screen" id="screen-book-detail-franko" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-library')">← Бібліотека</span>
+      <span class="action">⋯</span>
+    </div>
+    <div style="overflow-y:auto;flex:1;">
+      <div class="book-detail-hero">
+        <div class="book-detail-cover">📕</div>
+        <div class="book-detail-meta">
+          <div class="book-detail-title">Захар Беркут</div>
+          <div class="book-detail-author">Іван Франко</div>
+          <div class="book-detail-badges"><span class="badge">PDF</span><span class="badge">UK</span><span class="badge">0.8 MB</span></div>
+          <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" style="width:30%"></div></div>
+          <div style="font-size:11px;color:#999;margin-top:5px;">30% • ~4 год залишилось</div>
+        </div>
+      </div>
+      <div style="padding:16px;">
+        <button class="btn btn-primary" onclick="go('screen-reader')">▶ Продовжити читання</button>
+        <div class="section-header">З цієї книги</div>
+        <div class="list-item" onclick="go('screen-highlights')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">3 виділення</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-notes')"><span class="list-item-icon">📝</span><div class="list-item-body"><div class="list-item-title">Нотатки</div><div class="list-item-sub">1 нотатка</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-quotes')"><span class="list-item-icon">💬</span><div class="list-item-body"><div class="list-item-title">Цитати</div><div class="list-item-sub">2 цитати</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-dictionary')"><span class="list-item-icon">🔤</span><div class="list-item-body"><div class="list-item-title">Слова зі словника</div><div class="list-item-sub">5 слів</div></div><span class="list-item-right">›</span></div>
+        <div class="section-header">Дії</div>
+        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">Редагувати метадані</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">Поділитися файлом</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">Видалити книгу</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: BOOK DETAIL — ЛІСОВА ПІСНЯ ══ -->
+  <div class="screen" id="screen-book-detail-lisova" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-library')">← Бібліотека</span>
+      <span class="action">⋯</span>
+    </div>
+    <div style="overflow-y:auto;flex:1;">
+      <div class="book-detail-hero">
+        <div class="book-detail-cover">📘</div>
+        <div class="book-detail-meta">
+          <div class="book-detail-title">Лісова пісня</div>
+          <div class="book-detail-author">Леся Українка</div>
+          <div class="book-detail-badges"><span class="badge">FB2</span><span class="badge">UK</span><span class="badge">0.5 MB</span></div>
+          <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" style="width:100%"></div></div>
+          <div style="font-size:11px;color:#999;margin-top:5px;">Прочитано ✓</div>
+        </div>
+      </div>
+      <div style="padding:16px;">
+        <button class="btn btn-primary" onclick="go('screen-reader')">▶ Читати знову</button>
+        <div class="section-header">З цієї книги</div>
+        <div class="list-item" onclick="go('screen-highlights')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">11 виділень</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-notes')"><span class="list-item-icon">📝</span><div class="list-item-body"><div class="list-item-title">Нотатки</div><div class="list-item-sub">4 нотатки</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-quotes')"><span class="list-item-icon">💬</span><div class="list-item-body"><div class="list-item-title">Цитати</div><div class="list-item-sub">6 цитат</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-dictionary')"><span class="list-item-icon">🔤</span><div class="list-item-body"><div class="list-item-title">Слова зі словника</div><div class="list-item-sub">9 слів</div></div><span class="list-item-right">›</span></div>
+        <div class="section-header">Дії</div>
+        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">Редагувати метадані</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">Поділитися файлом</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">Видалити книгу</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: BOOK DETAIL — THE FOREST SONG (ENG) ══ -->
+  <div class="screen" id="screen-book-detail-eng" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-library')">← Library</span>
+      <span class="action">⋯</span>
+    </div>
+    <div style="overflow-y:auto;flex:1;">
+      <div class="book-detail-hero">
+        <div class="book-detail-cover">📙</div>
+        <div class="book-detail-meta">
+          <div class="book-detail-title">The Forest Song</div>
+          <div class="book-detail-author">Lesya Ukrainka</div>
+          <div class="book-detail-badges"><span class="badge">EPUB</span><span class="badge">EN</span><span class="badge">0.6 MB</span></div>
+          <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" style="width:100%"></div></div>
+          <div style="font-size:11px;color:#999;margin-top:5px;">Read ✓</div>
+        </div>
+      </div>
+      <div style="padding:16px;">
+        <button class="btn btn-primary" onclick="go('screen-reader-eng')">▶ Read Again</button>
+        <div class="section-header">From this book</div>
+        <div class="list-item" onclick="go('screen-highlights')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">7 highlights</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-notes')"><span class="list-item-icon">📝</span><div class="list-item-body"><div class="list-item-title">Notes</div><div class="list-item-sub">2 notes</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-quotes')"><span class="list-item-icon">💬</span><div class="list-item-body"><div class="list-item-title">Quotes</div><div class="list-item-sub">4 quotes</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-dictionary')"><span class="list-item-icon">🔤</span><div class="list-item-body"><div class="list-item-title">Vocabulary</div><div class="list-item-sub">14 words</div></div><span class="list-item-right">›</span></div>
+        <div class="section-header">Actions</div>
+        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">Edit metadata</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">Share file</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">Delete book</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: READER (ENG) ══ -->
+  <div class="screen" id="screen-reader-eng" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="reader-top">
+      <span class="back" onclick="go('screen-book-detail-eng')" style="color:#5C6BC0;font-size:14px;">←</span>
+      <span class="chapter">Act I. Scene I. The Forest</span>
+      <span style="font-size:18px;cursor:pointer;" onclick="showSheet('sheet-reader-menu')">☰</span>
+    </div>
+    <div class="reader-content" id="reader-text-eng">
+      <p>The forest. An old, <span class="reader-highlight" onclick="showEngWord('ancient','стародавній, давній', '/ˈeɪnʃənt/ · прикметник', 'old and having existed for a very long time')">ancient</span> forest on the <span class="word-tap" onclick="showEngWord('bank','берег (річки)', '/bæŋk/ · іменник', 'the land along the side of a river or lake')">bank</span> of a river. Early spring; the snow is still lying in patches.</p>
+      <p>A young <span class="word-tap" onclick="showEngWord('nobleman','дворянин, шляхтич', '/ˈnoʊbəlmən/ · іменник', 'a man who belongs to the noble class by birth or rank')">nobleman</span>, Lukash, enters the forest and sits down by an old willow tree. He takes out a <span class="word-tap" onclick="showEngWord('flute','флейта, сопілка', '/fluːt/ · іменник', 'a woodwind instrument played by blowing across a hole')">flute</span> and begins to play a <span class="reader-highlight" onclick="showEngWord('melancholy','меланхолійний, сумний', '/ˈmɛləŋkɒli/ · прикметник', 'having a feeling of pensive sadness')">melancholy</span> tune.</p>
+      <p>From behind the willow appears <span class="word-tap" onclick="showEngWord('Mavka','Мавка', '/ˈmɑːvkə/ · власна назва', 'a forest spirit — the protagonist of the play')">Mavka</span>, a forest <span class="word-tap" onclick="showEngWord('spirit','дух, душа', '/ˈspɪrɪt/ · іменник', 'a supernatural being or essence')">spirit</span>. She is <span class="word-tap" onclick="showEngWord('enchanted','зачарований, заворожений', '/ɪnˈtʃɑːntɪd/ · дієприкметник', 'placed under a magic spell; delighted')">enchanted</span> by the music.</p>
+      <p>— Who are you, and why do you play such a <span class="word-tap" onclick="showEngWord('sorrowful','сумний, скорботний', '/ˈsɒroʊfʊl/ · прикметник', 'feeling or showing grief')">sorrowful</span> song in my forest? — she whispers.</p>
+    </div>
+    <div class="sel-toolbar" id="sel-toolbar-eng">
+      <div class="sel-btn" onclick="hideToolbarEng()">🖊 Highlight</div>
+      <div class="sel-btn" onclick="hideToolbarEng()">📝 Note</div>
+      <div class="sel-btn" onclick="hideToolbarEng()">💬 Quote</div>
+      <div class="sel-btn" onclick="hideToolbarEng()">🔤 Translate</div>
+    </div>
+    <div class="reader-bottom">
+      <span>100%</span>
+      <span>Page 312 of 312</span>
+      <span>Finished</span>
+    </div>
+  </div>
+
+  <!-- ══ OVERLAY: ENG WORD TRANSLATION ══ -->
+  <div class="overlay" id="sheet-eng-word" onclick="hideSheet('sheet-eng-word')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-word" id="eng-word-title">ancient</div>
+      <div class="sheet-transcr" id="eng-word-transcr">/ˈeɪnʃənt/ · прикметник</div>
+      <div class="sheet-translate" id="eng-word-translate">стародавній, давній</div>
+      <div class="sheet-context" id="eng-word-context">old and having existed for a very long time</div>
+      <div class="sheet-actions">
+        <button class="sheet-btn" style="background:#5C6BC0;color:#fff;" onclick="hideSheet('sheet-eng-word')">+ До словника</button>
+        <button class="sheet-btn" style="background:#f5f5f5;" onclick="hideSheet('sheet-eng-word')">Копіювати</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: DICTIONARY ══ -->
+  <div class="screen" id="screen-dictionary" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar"><h1>Словник</h1><span class="action">↑↓</span></div>
+    <div class="content">
+      <div class="search-bar">🔍 Пошук слів...</div>
+      <div class="free-counter">
+        <span>🔤 47 з 50 слів (Free)</span>
+        <button onclick="go('screen-paywall')">Pro →</button>
+      </div>
+      <div class="chips">
+        <button class="chip active">Всі книги</button>
+        <button class="chip">Земля</button>
+        <button class="chip">Захар Беркут</button>
+      </div>
+      <div class="word-card">
+        <div class="word">benevolent</div>
+        <div class="translation">доброзичливий, добродійний</div>
+        <div class="context">«...his benevolent smile never left his face...»</div>
+        <div class="tag">📕 Захар Беркут · 3 дні тому</div>
+      </div>
+      <div class="word-card">
+        <div class="word">ephemeral</div>
+        <div class="translation">ефемерний, недовговічний</div>
+        <div class="context">«...the ephemeral nature of human happiness...»</div>
+        <div class="tag">📗 Земля · 5 днів тому</div>
+      </div>
+      <div class="word-card">
+        <div class="word">cogent</div>
+        <div class="translation">переконливий, обґрунтований</div>
+        <div class="context">«...a cogent argument that left no room for doubt...»</div>
+        <div class="tag">📕 Захар Беркут · тиждень тому</div>
+      </div>
+      <div class="word-card">
+        <div class="word">melancholy</div>
+        <div class="translation">меланхолія, смуток</div>
+        <div class="context">«...a deep sense of melancholy washed over him...»</div>
+        <div class="tag">📘 Лісова пісня · 2 тижні тому</div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>Бібліотека</div>
+      <div class="nav-item active" onclick="go('screen-dictionary')"><span class="icon">📝</span>Словник</div>
+      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>Цитати</div>
+      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>Налаштування</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: HIGHLIGHTS ══ -->
+  <div class="screen" id="screen-highlights" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-book-detail')">← Назад</span>
+      <h1>Highlights</h1>
+    </div>
+    <div class="content">
+      <div class="chips">
+        <button class="chip active">Всі</button>
+        <button class="chip" style="background:#FFF9C4;">🟡</button>
+        <button class="chip" style="background:#C8F7C5;">🟢</button>
+        <button class="chip" style="background:#BBDEFB;">🔵</button>
+        <button class="chip" style="background:#FCE4EC;">🔴</button>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:#333;margin-bottom:10px;">Земля — О. Кобилянська</div>
+      <div class="highlight-item hl-yellow">
+        <div class="text">«Микола мовчав. Він дивився на зоране поле, що лежало перед ним широко й темно...»</div>
+        <div class="meta">Стор. 5 · 2 дні тому · <span style="color:#5C6BC0;cursor:pointer;">+ нотатка</span></div>
+      </div>
+      <div class="highlight-item hl-blue">
+        <div class="text">«І ця любов була страшна своєю силою, невмолима, як сама доля»</div>
+        <div class="meta">Стор. 12 · 3 дні тому · <span style="color:#5C6BC0;cursor:pointer;">+ нотатка</span></div>
+      </div>
+      <div class="highlight-item hl-pink">
+        <div class="text">«Хто має землю — той має все»</div>
+        <div class="meta">Стор. 67 · тиждень тому</div>
+      </div>
+      <div class="highlight-item hl-green">
+        <div class="text">«Земля — це не просто ґрунт, це пам'ять роду»</div>
+        <div class="meta">Стор. 98 · тиждень тому</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: NOTES ══ -->
+  <div class="screen" id="screen-notes" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-book-detail')">← Назад</span>
+      <h1>Нотатки</h1>
+    </div>
+    <div class="content">
+      <div class="search-bar">🔍 Пошук по тексту...</div>
+      <div class="word-card">
+        <div class="word" style="font-size:14px;font-weight:500;">💭 Земля як символ роду і пам'яті</div>
+        <div class="context" style="margin-top:8px;">До: «Хто має землю — той має все» (стор. 67)</div>
+        <div class="tag">📗 Земля · 5 днів тому</div>
+      </div>
+      <div class="word-card">
+        <div class="word" style="font-size:14px;font-weight:500;">💭 Ключова тема — трагедія власності</div>
+        <div class="context" style="margin-top:8px;">Без прив'язки до конкретного місця</div>
+        <div class="tag">📗 Земля · тиждень тому</div>
+      </div>
+      <div class="word-card">
+        <div class="word" style="font-size:14px;font-weight:500;">💭 Порівняти з темою волі у Лісовій пісні</div>
+        <div class="context" style="margin-top:8px;">До: «І ця любов була страшна своєю силою...» (стор. 12)</div>
+        <div class="tag">📗 Земля · 2 тижні тому</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: QUOTES ══ -->
+  <div class="screen" id="screen-quotes" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar"><h1>Цитатник</h1><span class="action">↑↓</span></div>
+    <div class="content">
+      <div class="search-bar">🔍 Пошук цитат...</div>
+      <div id="quotes-list"></div>
+      <div class="free-counter">
+        <span>💬 16 з 20 цитат (Free)</span>
+        <button onclick="go('screen-paywall')">Pro →</button>
+      </div>
+      <div class="quote-card">
+        <div class="text">«Земля — це не просто ґрунт, це пам'ять роду»</div>
+        <div class="meta">📗 Земля · О. Кобилянська · стор. 98</div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#класика</span>
+          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#натхнення</span>
+          <span style="font-size:13px;color:#999;margin-left:auto;cursor:pointer;">📤</span>
+        </div>
+      </div>
+      <div class="quote-card">
+        <div class="text">«Як не любити того, хто творить красу?»</div>
+        <div class="meta">📘 Лісова пісня · Леся Українка · стор. 34</div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#мудрість</span>
+          <span style="font-size:13px;color:#999;margin-left:auto;cursor:pointer;">📤</span>
+        </div>
+      </div>
+      <div class="quote-card">
+        <div class="text">«Не то золото, що блищить, а те, що в серці горить»</div>
+        <div class="meta">📕 Захар Беркут · І. Франко · стор. 17</div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#народна мудрість</span>
+          <span style="font-size:13px;color:#999;margin-left:auto;cursor:pointer;">📤</span>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>Бібліотека</div>
+      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>Словник</div>
+      <div class="nav-item active" onclick="go('screen-quotes')"><span class="icon">💬</span>Цитати</div>
+      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>Налаштування</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: SETTINGS ══ -->
+  <div class="screen" id="screen-settings" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar"><h1>Налаштування</h1></div>
+    <div class="content">
+      <div class="settings-section">
+        <div class="settings-label">Акаунт</div>
+        <div class="settings-item"><span>📧 email@example.com</span></div>
+        <div class="settings-item"><span>🔒 Змінити пароль</span><span class="list-item-right">›</span></div>
+        <div class="settings-item" onclick="go('screen-paywall')">
+          <span>⭐ Підписка <span class="badge" style="background:#FFF3E0;color:#E65100;">FREE</span></span>
+          <span style="font-size:13px;color:#5C6BC0;">Перейти на Pro</span>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-label">Синхронізація</div>
+        <div class="settings-item"><span>☁️ Хмарна синхронізація <span class="pro-badge">PRO</span></span><div class="toggle off"></div></div>
+        <div class="settings-item"><span style="color:#999;font-size:13px;">Остання синхронізація: —</span></div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-label">Офлайн-словник</div>
+        <div class="settings-item"><span>📦 Словник UK→EN</span><span class="val">48 MB</span></div>
+        <div class="settings-item"><span>🔄 Оновити словник</span><span class="list-item-right">›</span></div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-label">Вигляд</div>
+        <div class="settings-item"><span>🎨 Тема</span><span class="val">Light</span></div>
+        <div class="settings-item"><span>🌐 Мова інтерфейсу</span><span class="val">Українська</span></div>
+        <div class="settings-item"><span>🔤 Мова перекладу</span><span class="val">Українська</span></div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-label">Експорт <span class="pro-badge">PRO</span></div>
+        <div class="settings-item" style="color:#aaa;"><span>📥 Словник (CSV)</span><span class="list-item-right">›</span></div>
+        <div class="settings-item" style="color:#aaa;"><span>📥 Цитати (TXT)</span><span class="list-item-right">›</span></div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-item" style="color:#e53935;"><span>🚪 Вийти з акаунту</span></div>
+        <div class="settings-item" style="color:#e53935;"><span>⚠️ Видалити акаунт</span></div>
+      </div>
+      <div style="font-size:11px;color:#ccc;text-align:center;padding:16px 0;">LireLibre v1.0.0 · Політика конфіденційності · Угода</div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>Бібліотека</div>
+      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>Словник</div>
+      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>Цитати</div>
+      <div class="nav-item active" onclick="go('screen-settings')"><span class="icon">⚙️</span>Налаштування</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: IMPORT ══ -->
+  <div class="screen" id="screen-import" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="go('screen-library')">← Назад</span>
+      <h1>Додати книгу</h1>
+    </div>
+    <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
+      <input type="file" id="file-input" accept=".epub,.pdf,.fb2,.mobi,.txt,.docx" style="display:none;" onchange="handleFileUpload(this)">
+      <div id="drop-zone" style="width:100%;border:2px dashed #d0d0d0;border-radius:16px;padding:40px 20px;text-align:center;margin-bottom:24px;cursor:pointer;" onclick="document.getElementById('file-input').click()">
+        <div style="font-size:48px;">📂</div>
+        <div style="font-size:16px;font-weight:600;margin-top:12px;">Оберіть файл</div>
+        <div style="font-size:13px;color:#999;margin-top:6px;">EPUB, PDF, FB2, MOBI, TXT, DOCX</div>
+      </div>
+      <div id="import-progress" style="display:none;width:100%;margin-bottom:16px;">
+        <div style="font-size:13px;color:#333;margin-bottom:8px;" id="import-filename">Завантаження...</div>
+        <div style="height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden;">
+          <div id="import-bar" style="height:100%;background:#5C6BC0;border-radius:3px;width:0%;transition:width 0.1s;"></div>
+        </div>
+      </div>
+      <div id="import-success" style="display:none;width:100%;background:#E8F5E9;border-radius:12px;padding:16px;text-align:center;margin-bottom:16px;">
+        <div style="font-size:24px;">✅</div>
+        <div style="font-size:14px;font-weight:600;color:#2E7D32;margin-top:6px;">Книгу додано до бібліотеки!</div>
+        <div style="font-size:12px;color:#999;margin-top:4px;" id="import-success-name"></div>
+      </div>
+      <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">Вибрати з файлів</button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="document.getElementById('file-input').click()">Відкрити з іншого застосунку</button>
+      <div style="margin-top:24px;text-align:center;">
+        <div style="font-size:12px;color:#ccc;margin-bottom:8px;">Підтримувані формати</div>
+        <div class="chips" style="justify-content:center;">
+          <span class="chip">EPUB</span><span class="chip">PDF</span><span class="chip">FB2</span><span class="chip">MOBI</span><span class="chip">TXT</span><span class="chip">DOCX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: PAYWALL ══ -->
+  <div class="screen" id="screen-paywall" style="flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+    <div class="top-bar">
+      <span class="back" onclick="history.go(-1) || go('screen-library')">✕</span>
+    </div>
+    <div class="paywall">
+      <div class="paywall-hero">
+        <div class="paywall-icon">⭐</div>
+        <div class="paywall-title">LireLibre Pro</div>
+        <div class="paywall-sub">Читайте без обмежень</div>
+      </div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="check">✓</span> Необмежена бібліотека книг</div>
+        <div class="feature-item"><span class="check">✓</span> Необмежений словник і цитатник</div>
+        <div class="feature-item"><span class="check">✓</span> Хмарна синхронізація між пристроями</div>
+        <div class="feature-item"><span class="check">✓</span> Розширений переклад з прикладами</div>
+        <div class="feature-item"><span class="check">✓</span> Теми Sepia та OLED Black</div>
+        <div class="feature-item"><span class="check">✓</span> Статистика читання</div>
+        <div class="feature-item"><span class="check">✓</span> Експорт словника і цитат</div>
+      </div>
+      <div class="plan-cards">
+        <div class="plan-card" onclick="selectPlan(this)">
+          <div class="plan-period">Місяць</div>
+          <div class="plan-price">$4.99</div>
+        </div>
+        <div class="plan-card selected" onclick="selectPlan(this)">
+          <div class="plan-period">Рік</div>
+          <div class="plan-price">$29.99</div>
+          <div class="plan-note">Економія 50%</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:8px;">Спробувати безкоштовно 7 днів</button>
+      <div style="font-size:11px;color:#ccc;text-align:center;margin-top:12px;">Скасувати можна будь-коли · Відновити покупку</div>
+    </div>
+  </div>
+
+  <!-- Floating quote button + toast (global, inside .phone) -->
+  <button class="sel-float" id="sel-float" onclick="saveQuote()">💬 Зберегти до цитатника</button>
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ SHEETS / OVERLAYS ══ -->
+
+  <!-- Word translation sheet -->
+  <div class="overlay" id="sheet-word" onclick="hideSheet('sheet-word')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-word">зоране</div>
+      <div class="sheet-transcr">/zoˈranɛ/ · дієприкметник</div>
+      <div class="sheet-translate">ploughed, tilled</div>
+      <div class="sheet-context">«...він дивився на зоране поле, що лежало перед ним широко й темно...»</div>
+      <div class="sheet-actions">
+        <button class="sheet-btn" style="background:#5C6BC0;color:#fff;" onclick="hideSheet('sheet-word')">+ До словника</button>
+        <button class="sheet-btn" style="background:#f5f5f5;" onclick="hideSheet('sheet-word')">Копіювати</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reader menu sheet -->
+  <div class="overlay" id="sheet-reader-menu" onclick="hideSheet('sheet-reader-menu')">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div class="list-item"><span class="list-item-icon">📑</span><div class="list-item-body"><div class="list-item-title">Зміст</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">🔖</span><div class="list-item-body"><div class="list-item-title">Закладки</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">🔍</span><div class="list-item-body"><div class="list-item-title">Пошук у книзі</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">⚙️</span><div class="list-item-body"><div class="list-item-title">Налаштування читання</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-highlights');hideSheet('sheet-reader-menu')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights (8)</div></div><span class="list-item-right">›</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── Navigation ──
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active'));
+    // sync bottom nav active state
+    const navMap = {
+      'screen-library': 0, 'screen-book-detail': 0, 'screen-reader': 0,
+      'screen-highlights': 0, 'screen-notes': 0, 'screen-import': 0,
+      'screen-dictionary': 1,
+      'screen-quotes': 2,
+      'screen-settings': 3,
+    };
+    document.querySelectorAll('#screen-' + id.replace('screen-','') + ' .nav-item, .bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
+    const idx = navMap[id];
+    if (idx !== undefined) {
+      document.querySelectorAll('.screen.active .nav-item')[idx]?.classList.add('active');
+    }
+  }
+
+  // ── Sheets ──
+  function showSheet(id) { document.getElementById(id).classList.add('active'); }
+  function hideSheet(id) { document.getElementById(id).classList.remove('active'); }
+
+  // ── Reader toolbar (UA) ──
+  function hideToolbar() { document.getElementById('sel-toolbar').classList.remove('active'); }
+  document.getElementById('reader-text').addEventListener('click', function(e) {
+    if (e.target.id === 'reader-text') {
+      document.getElementById('sel-toolbar').classList.toggle('active');
+    }
+  });
+
+  // ── English reader — word tap popup ──
+  function showEngWord(word, translation, transcr, context) {
+    document.getElementById('eng-word-title').textContent = word;
+    document.getElementById('eng-word-translate').textContent = translation;
+    document.getElementById('eng-word-transcr').textContent = transcr;
+    document.getElementById('eng-word-context').textContent = context;
+    showSheet('sheet-eng-word');
+  }
+  function hideToolbarEng() { document.getElementById('sel-toolbar-eng').classList.remove('active'); }
+  document.getElementById('reader-text-eng').addEventListener('click', function(e) {
+    if (e.target.id === 'reader-text-eng') {
+      document.getElementById('sel-toolbar-eng').classList.toggle('active');
+    }
+  });
+
+  // ── Text selection → save quote ──
+  const selFloat = document.getElementById('sel-float');
+
+  function getActiveReaderBook() {
+    if (document.getElementById('screen-reader').classList.contains('active'))
+      return { title: 'Земля', author: 'О. Кобилянська', icon: '📗' };
+    if (document.getElementById('screen-reader-eng').classList.contains('active'))
+      return { title: 'The Forest Song', author: 'Lesya Ukrainka', icon: '📙' };
+    return { title: '—', author: '—', icon: '📖' };
+  }
+
+  document.addEventListener('selectionchange', () => {
+    const sel = window.getSelection();
+    const text = sel ? sel.toString().trim() : '';
+    const readerActive = document.querySelector('#screen-reader.active, #screen-reader-eng.active');
+    if (text.length > 3 && readerActive) {
+      selFloat.classList.add('active');
+      selFloat.dataset.text = text;
+    } else if (!text) {
+      selFloat.classList.remove('active');
+    }
+  });
+
+  function saveQuote() {
+    const text = selFloat.dataset.text;
+    if (!text) return;
+    const book = getActiveReaderBook();
+    const list = document.getElementById('quotes-list');
+    const card = document.createElement('div');
+    card.className = 'quote-card';
+    card.innerHTML = `
+      <div class="text">«${text}»</div>
+      <div class="meta">${book.icon} ${book.title} · ${book.author}</div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#нова</span>
+        <span style="font-size:13px;color:#999;margin-left:auto;cursor:pointer;">📤</span>
+      </div>`;
+    list.prepend(card);
+    selFloat.classList.remove('active');
+    window.getSelection().removeAllRanges();
+    showToast('Цитату збережено до цитатника ✓');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('active');
+    setTimeout(() => t.classList.remove('active'), 2500);
+  }
+
+  // ── Paywall plan select ──
+  function selectPlan(el) {
+    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // ── Library filter chips ──
+  function filterBooks(filter, btn) {
+    // active chip
+    document.querySelectorAll('#lib-chips .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+
+    const cards = document.querySelectorAll('#book-grid .book-card[data-status]');
+    cards.forEach(card => {
+      const status = card.dataset.status;
+      const format = card.dataset.format;
+      let show = false;
+      if (filter === 'all')     show = true;
+      if (filter === 'reading') show = status === 'reading';
+      if (filter === 'done')    show = status === 'done';
+      if (filter === 'epub')    show = format === 'epub';
+      if (filter === 'pdf')     show = format === 'pdf';
+      card.style.display = show ? '' : 'none';
+    });
+  }
+
+  // ── Generic chip toggle (single-select within a group) ──
+  document.querySelectorAll('.chips').forEach(group => {
+    group.querySelectorAll('.chip').forEach(chip => {
+      if (chip.hasAttribute('onclick')) return; // already handled
+      chip.addEventListener('click', () => {
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+  });
+
+  // ── File upload / import simulation ──
+  function handleFileUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const dropZone = document.getElementById('drop-zone');
+    const progress = document.getElementById('import-progress');
+    const bar = document.getElementById('import-bar');
+    const filenameEl = document.getElementById('import-filename');
+    const successEl = document.getElementById('import-success');
+    const successName = document.getElementById('import-success-name');
+
+    dropZone.style.display = 'none';
+    successEl.style.display = 'none';
+    progress.style.display = 'block';
+    filenameEl.textContent = file.name;
+    bar.style.width = '0%';
+
+    let pct = 0;
+    const interval = setInterval(() => {
+      pct += Math.random() * 18 + 5;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(interval);
+        bar.style.width = '100%';
+        setTimeout(() => {
+          progress.style.display = 'none';
+          successEl.style.display = 'block';
+          successName.textContent = file.name;
+        }, 300);
+      }
+      bar.style.width = pct + '%';
+    }, 120);
+
+    input.value = '';
+  }
+</script>
+</body>
+</html>
