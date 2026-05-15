@@ -496,18 +496,18 @@
   <!-- ══ SCREEN: SPLASH ══ -->
   <div class="screen active" id="screen-splash" style="background:#5C6BC0; align-items:center; justify-content:center; flex-direction:column;">
     <div style="font-size:42px;font-weight:900;color:#fff;letter-spacing:-1px;">LireLibre</div>
-    <div style="font-size:14px;color:rgba(255,255,255,0.7);margin-top:8px;">Читай. Вчи. Зберігай.</div>
-    <div onclick="go('screen-welcome')" style="margin-top:60px;background:#fff;color:#5C6BC0;padding:16px 48px;border-radius:16px;font-weight:700;font-size:16px;cursor:pointer;">Почати</div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.7);margin-top:8px;">阅读。学习。收藏。</div>
+    <div onclick="go('screen-welcome')" style="margin-top:60px;background:#fff;color:#5C6BC0;padding:16px 48px;border-radius:16px;font-weight:700;font-size:16px;cursor:pointer;">开始</div>
   </div>
 
   <!-- ══ SCREEN: WELCOME ══ -->
   <div class="screen" id="screen-welcome" style="flex-direction:column;">
     <div class="auth-screen">
       <div class="auth-logo">LireLibre</div>
-      <div class="auth-sub">Ваша особиста читальня</div>
-      <button class="btn btn-primary" onclick="go('screen-signup')">Створити акаунт</button>
-      <button class="btn btn-outline" onclick="go('screen-login')">Увійти</button>
-      <div class="auth-divider">або</div>
+      <div class="auth-sub">您的私人书屋</div>
+      <button class="btn btn-primary" onclick="go('screen-signup')">创建账户</button>
+      <button class="btn btn-outline" onclick="go('screen-login')">登录</button>
+      <div class="auth-divider">或</div>
       <button class="btn btn-secondary">🍎 Sign in with Apple</button>
       <button class="btn btn-secondary">🔵 Sign in with Google</button>
     </div>
@@ -517,15 +517,15 @@
   <div class="screen" id="screen-signup" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <span class="back" onclick="go('screen-welcome')">← Назад</span>
-      <h1>Реєстрація</h1>
+      <span class="back" onclick="go('screen-welcome')">← 返回</span>
+      <h1>注册</h1>
     </div>
     <div class="auth-screen" style="padding-top:24px;">
       <input class="auth-input" placeholder="Email" type="email">
-      <input class="auth-input" placeholder="Пароль" type="password">
-      <input class="auth-input" placeholder="Підтвердити пароль" type="password">
-      <button class="btn btn-primary" onclick="go('screen-onboard-1')" style="margin-top:8px;">Зареєструватися</button>
-      <div class="auth-link" onclick="go('screen-login')">Вже є акаунт? Увійти</div>
+      <input class="auth-input" placeholder="密码" type="password">
+      <input class="auth-input" placeholder="确认密码" type="password">
+      <button class="btn btn-primary" onclick="go('screen-onboard-1')" style="margin-top:8px;">注册</button>
+      <div class="auth-link" onclick="go('screen-login')">已有账户？登录</div>
     </div>
   </div>
 
@@ -533,15 +533,15 @@
   <div class="screen" id="screen-login" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <span class="back" onclick="go('screen-welcome')">← Назад</span>
+      <span class="back" onclick="go('screen-welcome')">← 返回</span>
       <h1>Вхід</h1>
     </div>
     <div class="auth-screen" style="padding-top:24px;">
       <input class="auth-input" placeholder="Email" type="email">
-      <input class="auth-input" placeholder="Пароль" type="password">
-      <button class="btn btn-primary" onclick="go('screen-library')" style="margin-top:8px;">Увійти</button>
-      <div class="auth-link" onclick="go('screen-signup')">Немає акаунту? Зареєструватися</div>
-      <div class="auth-link" style="color:#999;margin-top:6px;">Забули пароль?</div>
+      <input class="auth-input" placeholder="密码" type="password">
+      <button class="btn btn-primary" onclick="go('screen-library')" style="margin-top:8px;">登录</button>
+      <div class="auth-link" onclick="go('screen-signup')">Немає акаунту? 注册</div>
+      <div class="auth-link" style="color:#999;margin-top:6px;">忘记密码？</div>
     </div>
   </div>
 
@@ -549,14 +549,14 @@
   <div class="screen" id="screen-onboard-1" style="flex-direction:column;">
     <div class="onboard">
       <div class="onboard-icon">📖</div>
-      <div class="onboard-title">Читайте у своєму темпі</div>
-      <div class="onboard-text">EPUB, PDF, FB2, MOBI, TXT, DOCX — усі формати в одному місці з синхронізацією між пристроями.</div>
+      <div class="onboard-title">按自己的节奏阅读</div>
+      <div class="onboard-text">EPUB, PDF, FB2, MOBI, TXT, DOCX — 所有格式集于一处，跨设备同步.</div>
       <div class="dots">
         <div class="dot active"></div>
         <div class="dot"></div>
         <div class="dot"></div>
       </div>
-      <button class="btn btn-primary" onclick="go('screen-onboard-2')">Далі</button>
+      <button class="btn btn-primary" onclick="go('screen-onboard-2')">下一步</button>
     </div>
   </div>
 
@@ -564,14 +564,14 @@
   <div class="screen" id="screen-onboard-2" style="flex-direction:column;">
     <div class="onboard">
       <div class="onboard-icon">🔤</div>
-      <div class="onboard-title">Перекладайте миттєво</div>
-      <div class="onboard-text">Тапніть на слово — отримайте переклад, транскрипцію і приклади. Офлайн-словник завжди під рукою.</div>
+      <div class="onboard-title">即时翻译</div>
+      <div class="onboard-text">点击单词即可获取翻译和注音。离线词典随时可用。</div>
       <div class="dots">
         <div class="dot"></div>
         <div class="dot active"></div>
         <div class="dot"></div>
       </div>
-      <button class="btn btn-primary" onclick="go('screen-onboard-3')">Далі</button>
+      <button class="btn btn-primary" onclick="go('screen-onboard-3')">下一步</button>
     </div>
   </div>
 
@@ -579,15 +579,15 @@
   <div class="screen" id="screen-onboard-3" style="flex-direction:column;">
     <div class="onboard">
       <div class="onboard-icon">✨</div>
-      <div class="onboard-title">Зберігайте найкраще</div>
-      <div class="onboard-text">Словник, цитати, нотатки — усе зберігається і синхронізується. Ваша бібліотека знань завжди з вами.</div>
+      <div class="onboard-title">保存最精彩的内容</div>
+      <div class="onboard-text">词汇、摘录、笔记——一切自动保存并同步。您的知识库随时陪伴您。</div>
       <div class="dots">
         <div class="dot"></div>
         <div class="dot"></div>
         <div class="dot active"></div>
       </div>
-      <button class="btn btn-primary" onclick="go('screen-library')">Почати читати</button>
-      <div class="auth-link" style="margin-top:8px;color:#999;" onclick="go('screen-library')">Пропустити</div>
+      <button class="btn btn-primary" onclick="go('screen-library')">开始 читати</button>
+      <div class="auth-link" style="margin-top:8px;color:#999;" onclick="go('screen-library')">跳过</div>
     </div>
   </div>
 
@@ -595,18 +595,18 @@
   <div class="screen" id="screen-library" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <h1>Бібліотека</h1>
+      <h1>书库</h1>
     </div>
     <div class="content">
-      <div class="search-bar">🔍 Пошук книг...</div>
+      <div class="search-bar">🔍 搜索书籍...</div>
       <div class="free-counter">
-        <span>📚 3 з 5 книг (Free)</span>
-        <button onclick="go('screen-paywall')">Перейти на Pro →</button>
+        <span>📚 3 / 5 本书（免费版）</span>
+        <button onclick="go('screen-paywall')">升级到 Pro →</button>
       </div>
       <div class="chips" id="lib-chips">
-        <button class="chip active" onclick="filterBooks('all', this)">Всі</button>
-        <button class="chip" onclick="filterBooks('reading', this)">Читаю</button>
-        <button class="chip" onclick="filterBooks('done', this)">Прочитано</button>
+        <button class="chip active" onclick="filterBooks('all', this)">全部</button>
+        <button class="chip" onclick="filterBooks('reading', this)">阅读中</button>
+        <button class="chip" onclick="filterBooks('done', this)">已读</button>
       </div>
       <div class="book-grid" id="book-grid">
         <div class="book-card" data-status="reading" data-format="epub" onclick="go('screen-book-detail')">
@@ -626,16 +626,16 @@
           <div class="book-info"><div class="book-title">The Forest Song</div><div class="book-author">Lesya Ukrainka</div></div>
         </div>
         <div class="book-card" id="add-book-card" style="border: 2px dashed #e0e0e0; background:transparent; align-items:center; justify-content:center; height:190px; cursor:pointer;" onclick="go('screen-import')">
-          <div style="text-align:center;color:#ccc;padding:20px;"><div style="font-size:32px;">+</div><div style="font-size:13px;margin-top:8px;">Додати книгу</div></div>
+          <div style="text-align:center;color:#ccc;padding:20px;"><div style="font-size:32px;">+</div><div style="font-size:13px;margin-top:8px;">添加书籍</div></div>
         </div>
       </div>
     </div>
     <div class="fab" onclick="go('screen-import')">+</div>
     <div class="bottom-nav">
-      <div class="nav-item active" onclick="go('screen-library')"><span class="icon">📚</span>Бібліотека</div>
-      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>Словник</div>
-      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>Цитати</div>
-      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>Налаштування</div>
+      <div class="nav-item active" onclick="go('screen-library')"><span class="icon">📚</span>书库</div>
+      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>词汇</div>
+      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>摘录</div>
+      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>设置</div>
     </div>
   </div>
 
@@ -643,7 +643,7 @@
   <div class="screen" id="screen-book-detail" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <span class="back" onclick="go('screen-library')">← Бібліотека</span>
+      <span class="back" onclick="go('screen-library')">← 书库</span>
       <span class="action">⋯</span>
     </div>
     <div style="overflow-y:auto;flex:1;">
@@ -658,36 +658,36 @@
             <span class="badge">1.2 MB</span>
           </div>
           <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" style="width:65%"></div></div>
-          <div style="font-size:11px;color:#999;margin-top:5px;">65% • ~2 год 20 хв залишилось</div>
+          <div style="font-size:11px;color:#999;margin-top:5px;">65% • 剩余约2小时20分钟</div>
         </div>
       </div>
       <div style="padding:16px;">
-        <button class="btn btn-primary" onclick="go('screen-reader')">▶ Продовжити читання</button>
-        <div class="section-header">З цієї книги</div>
+        <button class="btn btn-primary" onclick="go('screen-reader')">▶ 继续阅读</button>
+        <div class="section-header">本书内容</div>
         <div class="list-item" onclick="go('screen-highlights')">
           <span class="list-item-icon">🖊️</span>
-          <div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">8 виділень</div></div>
+          <div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">8 条高亮</div></div>
           <span class="list-item-right">›</span>
         </div>
         <div class="list-item" onclick="go('screen-notes')">
           <span class="list-item-icon">📝</span>
-          <div class="list-item-body"><div class="list-item-title">Нотатки</div><div class="list-item-sub">3 нотатки</div></div>
+          <div class="list-item-body"><div class="list-item-title">笔记</div><div class="list-item-sub">3 条笔记</div></div>
           <span class="list-item-right">›</span>
         </div>
         <div class="list-item" onclick="go('screen-quotes')">
           <span class="list-item-icon">💬</span>
-          <div class="list-item-body"><div class="list-item-title">Цитати</div><div class="list-item-sub">5 цитат</div></div>
+          <div class="list-item-body"><div class="list-item-title">摘录</div><div class="list-item-sub">5 条摘录</div></div>
           <span class="list-item-right">›</span>
         </div>
         <div class="list-item" onclick="go('screen-dictionary')">
           <span class="list-item-icon">🔤</span>
-          <div class="list-item-body"><div class="list-item-title">Слова зі словника</div><div class="list-item-sub">12 слів</div></div>
+          <div class="list-item-body"><div class="list-item-title">词汇表</div><div class="list-item-sub">12 个词</div></div>
           <span class="list-item-right">›</span>
         </div>
-        <div class="section-header">Дії</div>
-        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">Редагувати метадані</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">Поділитися файлом</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">Видалити книгу</div></div></div>
+        <div class="section-header">操作</div>
+        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">编辑元数据</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">分享文件</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">删除书籍</div></div></div>
       </div>
     </div>
   </div>
@@ -697,7 +697,7 @@
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="reader-top">
       <span class="back" onclick="go('screen-book-detail')" style="color:#5C6BC0;font-size:14px;">←</span>
-      <span class="chapter">Розділ 3. Земля батьків</span>
+      <span class="chapter">第三章：父辈的土地</span>
       <span style="font-size:18px;cursor:pointer;" onclick="showSheet('sheet-reader-menu')">☰</span>
     </div>
     <div class="reader-content" id="reader-text">
@@ -710,14 +710,14 @@
     <!-- Selection toolbar (shown on text select sim) -->
     <div class="sel-toolbar" id="sel-toolbar">
       <div class="sel-btn" onclick="hideToolbar()">🖊 Highlight</div>
-      <div class="sel-btn" onclick="hideToolbar()">📝 Нотатка</div>
-      <div class="sel-btn" onclick="hideToolbar()">💬 Цитата</div>
-      <div class="sel-btn" onclick="hideToolbar()">🔤 Перекласти</div>
+      <div class="sel-btn" onclick="hideToolbar()">📝 笔记</div>
+      <div class="sel-btn" onclick="hideToolbar()">💬 摘录</div>
+      <div class="sel-btn" onclick="hideToolbar()">🔤 翻译</div>
     </div>
     <div class="reader-bottom">
       <span>65%</span>
-      <span>Стор. 148 з 228</span>
-      <span>~2г 20хв</span>
+      <span>第148页，共228页</span>
+      <span>约2小时20分</span>
     </div>
   </div>
 
@@ -725,7 +725,7 @@
   <div class="screen" id="screen-book-detail-franko" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <span class="back" onclick="go('screen-library')">← Бібліотека</span>
+      <span class="back" onclick="go('screen-library')">← 书库</span>
       <span class="action">⋯</span>
     </div>
     <div style="overflow-y:auto;flex:1;">
@@ -736,20 +736,20 @@
           <div class="book-detail-author">Іван Франко</div>
           <div class="book-detail-badges"><span class="badge">PDF</span><span class="badge">UK</span><span class="badge">0.8 MB</span></div>
           <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" style="width:30%"></div></div>
-          <div style="font-size:11px;color:#999;margin-top:5px;">30% • ~4 год залишилось</div>
+          <div style="font-size:11px;color:#999;margin-top:5px;">30% • 剩余约4小时</div>
         </div>
       </div>
       <div style="padding:16px;">
-        <button class="btn btn-primary" onclick="go('screen-reader')">▶ Продовжити читання</button>
-        <div class="section-header">З цієї книги</div>
-        <div class="list-item" onclick="go('screen-highlights')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">3 виділення</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item" onclick="go('screen-notes')"><span class="list-item-icon">📝</span><div class="list-item-body"><div class="list-item-title">Нотатки</div><div class="list-item-sub">1 нотатка</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item" onclick="go('screen-quotes')"><span class="list-item-icon">💬</span><div class="list-item-body"><div class="list-item-title">Цитати</div><div class="list-item-sub">2 цитати</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item" onclick="go('screen-dictionary')"><span class="list-item-icon">🔤</span><div class="list-item-body"><div class="list-item-title">Слова зі словника</div><div class="list-item-sub">5 слів</div></div><span class="list-item-right">›</span></div>
-        <div class="section-header">Дії</div>
-        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">Редагувати метадані</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">Поділитися файлом</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">Видалити книгу</div></div></div>
+        <button class="btn btn-primary" onclick="go('screen-reader')">▶ 继续阅读</button>
+        <div class="section-header">本书内容</div>
+        <div class="list-item" onclick="go('screen-highlights')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">3 条高亮</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-notes')"><span class="list-item-icon">📝</span><div class="list-item-body"><div class="list-item-title">笔记</div><div class="list-item-sub">1 条笔记</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-quotes')"><span class="list-item-icon">💬</span><div class="list-item-body"><div class="list-item-title">摘录</div><div class="list-item-sub">2 条摘录</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-dictionary')"><span class="list-item-icon">🔤</span><div class="list-item-body"><div class="list-item-title">词汇表</div><div class="list-item-sub">5 个词</div></div><span class="list-item-right">›</span></div>
+        <div class="section-header">操作</div>
+        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">编辑元数据</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">分享文件</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">删除书籍</div></div></div>
       </div>
     </div>
   </div>
@@ -758,7 +758,7 @@
   <div class="screen" id="screen-book-detail-lisova" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <span class="back" onclick="go('screen-library')">← Бібліотека</span>
+      <span class="back" onclick="go('screen-library')">← 书库</span>
       <span class="action">⋯</span>
     </div>
     <div style="overflow-y:auto;flex:1;">
@@ -769,20 +769,20 @@
           <div class="book-detail-author">Леся Українка</div>
           <div class="book-detail-badges"><span class="badge">FB2</span><span class="badge">UK</span><span class="badge">0.5 MB</span></div>
           <div class="progress-bar" style="margin-top:14px;"><div class="progress-fill" style="width:100%"></div></div>
-          <div style="font-size:11px;color:#999;margin-top:5px;">Прочитано ✓</div>
+          <div style="font-size:11px;color:#999;margin-top:5px;">已读 ✓</div>
         </div>
       </div>
       <div style="padding:16px;">
-        <button class="btn btn-primary" onclick="go('screen-reader')">▶ Читати знову</button>
-        <div class="section-header">З цієї книги</div>
-        <div class="list-item" onclick="go('screen-highlights')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">11 виділень</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item" onclick="go('screen-notes')"><span class="list-item-icon">📝</span><div class="list-item-body"><div class="list-item-title">Нотатки</div><div class="list-item-sub">4 нотатки</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item" onclick="go('screen-quotes')"><span class="list-item-icon">💬</span><div class="list-item-body"><div class="list-item-title">Цитати</div><div class="list-item-sub">6 цитат</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item" onclick="go('screen-dictionary')"><span class="list-item-icon">🔤</span><div class="list-item-body"><div class="list-item-title">Слова зі словника</div><div class="list-item-sub">9 слів</div></div><span class="list-item-right">›</span></div>
-        <div class="section-header">Дії</div>
-        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">Редагувати метадані</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">Поділитися файлом</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">Видалити книгу</div></div></div>
+        <button class="btn btn-primary" onclick="go('screen-reader')">▶ 重新阅读</button>
+        <div class="section-header">本书内容</div>
+        <div class="list-item" onclick="go('screen-highlights')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights</div><div class="list-item-sub">11 条高亮</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-notes')"><span class="list-item-icon">📝</span><div class="list-item-body"><div class="list-item-title">笔记</div><div class="list-item-sub">4 条笔记</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-quotes')"><span class="list-item-icon">💬</span><div class="list-item-body"><div class="list-item-title">摘录</div><div class="list-item-sub">6 条摘录</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item" onclick="go('screen-dictionary')"><span class="list-item-icon">🔤</span><div class="list-item-body"><div class="list-item-title">词汇表</div><div class="list-item-sub">9 个词</div></div><span class="list-item-right">›</span></div>
+        <div class="section-header">操作</div>
+        <div class="list-item"><span class="list-item-icon">✏️</span><div class="list-item-body"><div class="list-item-title">编辑元数据</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">📤</span><div class="list-item-body"><div class="list-item-title">分享文件</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon" style="color:#e53935;">🗑️</span><div class="list-item-body"><div class="list-item-title" style="color:#e53935;">删除书籍</div></div></div>
       </div>
     </div>
   </div>
@@ -831,7 +831,7 @@
     <div class="reader-content" id="reader-text-eng">
       <p>The forest. An old, <span class="reader-highlight" onclick="showEngWord('ancient','стародавній, давній', '/ˈeɪnʃənt/ · прикметник', 'old and having existed for a very long time')">ancient</span> forest on the <span class="word-tap" onclick="showEngWord('bank','берег (річки)', '/bæŋk/ · іменник', 'the land along the side of a river or lake')">bank</span> of a river. Early spring; the snow is still lying in patches.</p>
       <p>A young <span class="word-tap" onclick="showEngWord('nobleman','дворянин, шляхтич', '/ˈnoʊbəlmən/ · іменник', 'a man who belongs to the noble class by birth or rank')">nobleman</span>, Lukash, enters the forest and sits down by an old willow tree. He takes out a <span class="word-tap" onclick="showEngWord('flute','флейта, сопілка', '/fluːt/ · іменник', 'a woodwind instrument played by blowing across a hole')">flute</span> and begins to play a <span class="reader-highlight" onclick="showEngWord('melancholy','меланхолійний, сумний', '/ˈmɛləŋkɒli/ · прикметник', 'having a feeling of pensive sadness')">melancholy</span> tune.</p>
-      <p>From behind the willow appears <span class="word-tap" onclick="showEngWord('Mavka','Мавка', '/ˈmɑːvkə/ · власна назва', 'a forest spirit — the protagonist of the play')">Mavka</span>, a forest <span class="word-tap" onclick="showEngWord('spirit','дух, душа', '/ˈspɪrɪt/ · іменник', 'a supernatural being or essence')">spirit</span>. She is <span class="word-tap" onclick="showEngWord('enchanted','зачарований, заворожений', '/ɪnˈtʃɑːntɪd/ · дієприкметник', 'placed under a magic spell; delighted')">enchanted</span> by the music.</p>
+      <p>From behind the willow appears <span class="word-tap" onclick="showEngWord('Mavka','Мавка', '/ˈmɑːvkə/ · власна назва', 'a forest spirit — the protagonist of the play')">Mavka</span>, a forest <span class="word-tap" onclick="showEngWord('spirit','дух, душа', '/ˈspɪrɪt/ · іменник', 'a supernatural being or essence')">spirit</span>. She is <span class="word-tap" onclick="showEngWord('enchanted','зачарований, заворожений', '/ɪnˈtʃɑːntɪd/ · 分词', 'placed under a magic spell; delighted')">enchanted</span> by the music.</p>
       <p>— Who are you, and why do you play such a <span class="word-tap" onclick="showEngWord('sorrowful','сумний, скорботний', '/ˈsɒroʊfʊl/ · прикметник', 'feeling or showing grief')">sorrowful</span> song in my forest? — she whispers.</p>
     </div>
     <div class="sel-toolbar" id="sel-toolbar-eng">
@@ -856,8 +856,8 @@
       <div class="sheet-translate" id="eng-word-translate">стародавній, давній</div>
       <div class="sheet-context" id="eng-word-context">old and having existed for a very long time</div>
       <div class="sheet-actions">
-        <button class="sheet-btn" style="background:#5C6BC0;color:#fff;" onclick="hideSheet('sheet-eng-word')">+ До словника</button>
-        <button class="sheet-btn" style="background:#f5f5f5;" onclick="hideSheet('sheet-eng-word')">Копіювати</button>
+        <button class="sheet-btn" style="background:#5C6BC0;color:#fff;" onclick="hideSheet('sheet-eng-word')">+ 加入词汇表</button>
+        <button class="sheet-btn" style="background:#f5f5f5;" onclick="hideSheet('sheet-eng-word')">复制</button>
       </div>
     </div>
   </div>
@@ -865,15 +865,15 @@
   <!-- ══ SCREEN: DICTIONARY ══ -->
   <div class="screen" id="screen-dictionary" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
-    <div class="top-bar"><h1>Словник</h1><span class="action">↑↓</span></div>
+    <div class="top-bar"><h1>词汇</h1><span class="action">↑↓</span></div>
     <div class="content">
-      <div class="search-bar">🔍 Пошук слів...</div>
+      <div class="search-bar">🔍 搜索词汇...</div>
       <div class="free-counter">
-        <span>🔤 47 з 50 слів (Free)</span>
+        <span>🔤 47 / 50 个词（免费版）</span>
         <button onclick="go('screen-paywall')">Pro →</button>
       </div>
       <div class="chips">
-        <button class="chip active">Всі книги</button>
+        <button class="chip active">全部 книги</button>
         <button class="chip">Земля</button>
         <button class="chip">Захар Беркут</button>
       </div>
@@ -881,32 +881,32 @@
         <div class="word">benevolent</div>
         <div class="translation">доброзичливий, добродійний</div>
         <div class="context">«...his benevolent smile never left his face...»</div>
-        <div class="tag">📕 Захар Беркут · 3 дні тому</div>
+        <div class="tag">📕 Захар Беркут · 3天前</div>
       </div>
       <div class="word-card">
         <div class="word">ephemeral</div>
         <div class="translation">ефемерний, недовговічний</div>
         <div class="context">«...the ephemeral nature of human happiness...»</div>
-        <div class="tag">📗 Земля · 5 днів тому</div>
+        <div class="tag">📗 Земля · 5天前</div>
       </div>
       <div class="word-card">
         <div class="word">cogent</div>
         <div class="translation">переконливий, обґрунтований</div>
         <div class="context">«...a cogent argument that left no room for doubt...»</div>
-        <div class="tag">📕 Захар Беркут · тиждень тому</div>
+        <div class="tag">📕 Захар Беркут · 一周前</div>
       </div>
       <div class="word-card">
         <div class="word">melancholy</div>
         <div class="translation">меланхолія, смуток</div>
         <div class="context">«...a deep sense of melancholy washed over him...»</div>
-        <div class="tag">📘 Лісова пісня · 2 тижні тому</div>
+        <div class="tag">📘 Лісова пісня · 两周前</div>
       </div>
     </div>
     <div class="bottom-nav">
-      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>Бібліотека</div>
-      <div class="nav-item active" onclick="go('screen-dictionary')"><span class="icon">📝</span>Словник</div>
-      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>Цитати</div>
-      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>Налаштування</div>
+      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>书库</div>
+      <div class="nav-item active" onclick="go('screen-dictionary')"><span class="icon">📝</span>词汇</div>
+      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>摘录</div>
+      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>设置</div>
     </div>
   </div>
 
@@ -914,12 +914,12 @@
   <div class="screen" id="screen-highlights" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <span class="back" onclick="go('screen-book-detail')">← Назад</span>
+      <span class="back" onclick="go('screen-book-detail')">← 返回</span>
       <h1>Highlights</h1>
     </div>
     <div class="content">
       <div class="chips">
-        <button class="chip active">Всі</button>
+        <button class="chip active">全部</button>
         <button class="chip" style="background:#FFF9C4;">🟡</button>
         <button class="chip" style="background:#C8F7C5;">🟢</button>
         <button class="chip" style="background:#BBDEFB;">🔵</button>
@@ -928,19 +928,19 @@
       <div style="font-size:13px;font-weight:700;color:#333;margin-bottom:10px;">Земля — О. Кобилянська</div>
       <div class="highlight-item hl-yellow">
         <div class="text">«Микола мовчав. Він дивився на зоране поле, що лежало перед ним широко й темно...»</div>
-        <div class="meta">Стор. 5 · 2 дні тому · <span style="color:#5C6BC0;cursor:pointer;">+ нотатка</span></div>
+        <div class="meta">第5页 · 2天前 · <span style="color:#5C6BC0;cursor:pointer;">+ 笔记</span></div>
       </div>
       <div class="highlight-item hl-blue">
         <div class="text">«І ця любов була страшна своєю силою, невмолима, як сама доля»</div>
-        <div class="meta">Стор. 12 · 3 дні тому · <span style="color:#5C6BC0;cursor:pointer;">+ нотатка</span></div>
+        <div class="meta">Стор. 12 · 3天前 · <span style="color:#5C6BC0;cursor:pointer;">+ 笔记</span></div>
       </div>
       <div class="highlight-item hl-pink">
         <div class="text">«Хто має землю — той має все»</div>
-        <div class="meta">Стор. 67 · тиждень тому</div>
+        <div class="meta">Стор. 67 · 一周前</div>
       </div>
       <div class="highlight-item hl-green">
         <div class="text">«Земля — це не просто ґрунт, це пам'ять роду»</div>
-        <div class="meta">Стор. 98 · тиждень тому</div>
+        <div class="meta">Стор. 98 · 一周前</div>
       </div>
     </div>
   </div>
@@ -949,25 +949,25 @@
   <div class="screen" id="screen-notes" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <span class="back" onclick="go('screen-book-detail')">← Назад</span>
-      <h1>Нотатки</h1>
+      <span class="back" onclick="go('screen-book-detail')">← 返回</span>
+      <h1>笔记</h1>
     </div>
     <div class="content">
-      <div class="search-bar">🔍 Пошук по тексту...</div>
+      <div class="search-bar">🔍 搜索文本...</div>
       <div class="word-card">
-        <div class="word" style="font-size:14px;font-weight:500;">💭 Земля як символ роду і пам'яті</div>
-        <div class="context" style="margin-top:8px;">До: «Хто має землю — той має все» (стор. 67)</div>
-        <div class="tag">📗 Земля · 5 днів тому</div>
+        <div class="word" style="font-size:14px;font-weight:500;">💭 土地作为家族与记忆的象征</div>
+        <div class="context" style="margin-top:8px;">参考："拥有土地就拥有一切"（第67页）</div>
+        <div class="tag">📗 Земля · 5天前</div>
       </div>
       <div class="word-card">
-        <div class="word" style="font-size:14px;font-weight:500;">💭 Ключова тема — трагедія власності</div>
-        <div class="context" style="margin-top:8px;">Без прив'язки до конкретного місця</div>
-        <div class="tag">📗 Земля · тиждень тому</div>
+        <div class="word" style="font-size:14px;font-weight:500;">💭 核心主题——所有权的悲剧</div>
+        <div class="context" style="margin-top:8px;">无具体位置绑定</div>
+        <div class="tag">📗 Земля · 一周前</div>
       </div>
       <div class="word-card">
-        <div class="word" style="font-size:14px;font-weight:500;">💭 Порівняти з темою волі у Лісовій пісні</div>
-        <div class="context" style="margin-top:8px;">До: «І ця любов була страшна своєю силою...» (стор. 12)</div>
-        <div class="tag">📗 Земля · 2 тижні тому</div>
+        <div class="word" style="font-size:14px;font-weight:500;">💭 与《森林之歌》中的自由主题对比</div>
+        <div class="context" style="margin-top:8px;">参考："这份爱以其力量令人恐惧..."（第12页）</div>
+        <div class="tag">📗 Земля · 两周前</div>
       </div>
     </div>
   </div>
@@ -975,97 +975,97 @@
   <!-- ══ SCREEN: QUOTES ══ -->
   <div class="screen" id="screen-quotes" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
-    <div class="top-bar"><h1>Цитатник</h1><span class="action">↑↓</span></div>
+    <div class="top-bar"><h1>摘录</h1><span class="action">↑↓</span></div>
     <div class="content">
-      <div class="search-bar">🔍 Пошук цитат...</div>
+      <div class="search-bar">🔍 搜索摘录...</div>
       <div id="quotes-list"></div>
       <div class="free-counter">
-        <span>💬 16 з 20 цитат (Free)</span>
+        <span>💬 16 / 20 条摘录（免费版）</span>
         <button onclick="go('screen-paywall')">Pro →</button>
       </div>
       <div class="quote-card">
         <div class="text">«Земля — це не просто ґрунт, це пам'ять роду»</div>
-        <div class="meta">📗 Земля · О. Кобилянська · стор. 98</div>
+        <div class="meta">📗 Земля · О. Кобилянська · 第98页</div>
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#класика</span>
-          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#натхнення</span>
+          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#经典</span>
+          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#灵感</span>
           <span style="font-size:13px;color:#999;margin-left:auto;cursor:pointer;">📤</span>
         </div>
       </div>
       <div class="quote-card">
         <div class="text">«Як не любити того, хто творить красу?»</div>
-        <div class="meta">📘 Лісова пісня · Леся Українка · стор. 34</div>
+        <div class="meta">📘 Лісова пісня · Леся Українка · 第34页</div>
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#мудрість</span>
+          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#智慧</span>
           <span style="font-size:13px;color:#999;margin-left:auto;cursor:pointer;">📤</span>
         </div>
       </div>
       <div class="quote-card">
         <div class="text">«Не то золото, що блищить, а те, що в серці горить»</div>
-        <div class="meta">📕 Захар Беркут · І. Франко · стор. 17</div>
+        <div class="meta">📕 Захар Беркут · І. Франко · 第17页</div>
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#народна мудрість</span>
+          <span style="font-size:11px;background:#e8eaf6;color:#5C6BC0;padding:3px 8px;border-radius:10px;">#民间智慧</span>
           <span style="font-size:13px;color:#999;margin-left:auto;cursor:pointer;">📤</span>
         </div>
       </div>
     </div>
     <div class="bottom-nav">
-      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>Бібліотека</div>
-      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>Словник</div>
-      <div class="nav-item active" onclick="go('screen-quotes')"><span class="icon">💬</span>Цитати</div>
-      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>Налаштування</div>
+      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>书库</div>
+      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>词汇</div>
+      <div class="nav-item active" onclick="go('screen-quotes')"><span class="icon">💬</span>摘录</div>
+      <div class="nav-item" onclick="go('screen-settings')"><span class="icon">⚙️</span>设置</div>
     </div>
   </div>
 
   <!-- ══ SCREEN: SETTINGS ══ -->
   <div class="screen" id="screen-settings" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
-    <div class="top-bar"><h1>Налаштування</h1></div>
+    <div class="top-bar"><h1>设置</h1></div>
     <div class="content">
       <div class="settings-section">
-        <div class="settings-label">Акаунт</div>
+        <div class="settings-label">账户</div>
         <div class="settings-item"><span>📧 email@example.com</span></div>
-        <div class="settings-item"><span>🔒 Змінити пароль</span><span class="list-item-right">›</span></div>
+        <div class="settings-item"><span>🔒 修改密码</span><span class="list-item-right">›</span></div>
         <div class="settings-item" onclick="go('screen-paywall')">
           <span>⭐ Підписка <span class="badge" style="background:#FFF3E0;color:#E65100;">FREE</span></span>
-          <span style="font-size:13px;color:#5C6BC0;">Перейти на Pro</span>
+          <span style="font-size:13px;color:#5C6BC0;">升级到 Pro</span>
         </div>
       </div>
       <div class="settings-section">
-        <div class="settings-label">Синхронізація</div>
-        <div class="settings-item"><span>☁️ Хмарна синхронізація <span class="pro-badge">PRO</span></span><div class="toggle off"></div></div>
-        <div class="settings-item"><span style="color:#999;font-size:13px;">Остання синхронізація: —</span></div>
+        <div class="settings-label">同步</div>
+        <div class="settings-item"><span>☁️ 云端同步 <span class="pro-badge">PRO</span></span><div class="toggle off"></div></div>
+        <div class="settings-item"><span style="color:#999;font-size:13px;">上次同步：—</span></div>
       </div>
       <div class="settings-section">
-        <div class="settings-label">Офлайн-словник</div>
-        <div class="settings-item"><span>📦 Словник UK→EN</span><span class="val">48 MB</span></div>
-        <div class="settings-item"><span>🔄 Оновити словник</span><span class="list-item-right">›</span></div>
+        <div class="settings-label">离线词典</div>
+        <div class="settings-item"><span>📦 词典 UK→EN</span><span class="val">48 MB</span></div>
+        <div class="settings-item"><span>🔄 更新词典</span><span class="list-item-right">›</span></div>
       </div>
       <div class="settings-section">
-        <div class="settings-label">Вигляд</div>
+        <div class="settings-label">外观</div>
         <div class="settings-item" id="theme-row" onclick="setTheme()" style="cursor:pointer;">
-          <span>🎨 Тема</span>
-          <span id="theme-label" style="font-size:14px;color:#5C6BC0;font-weight:600;">☀️ Light →</span>
+          <span>🎨 主题</span>
+          <span id="theme-label" style="font-size:14px;color:#5C6BC0;font-weight:600;">☀️ 浅色 →</span>
         </div>
-        <div class="settings-item"><span>🌐 Мова інтерфейсу</span><span class="val">Українська</span></div>
-        <div class="settings-item"><span>🔤 Мова перекладу</span><span class="val">Українська</span></div>
+        <div class="settings-item"><span>🌐 界面语言</span><span class="val">乌克兰语</span></div>
+        <div class="settings-item"><span>🔤 翻译语言</span><span class="val">乌克兰语</span></div>
       </div>
       <div class="settings-section">
-        <div class="settings-label">Експорт <span class="pro-badge">PRO</span></div>
-        <div class="settings-item" style="color:#aaa;"><span>📥 Словник (CSV)</span><span class="list-item-right">›</span></div>
-        <div class="settings-item" style="color:#aaa;"><span>📥 Цитати (TXT)</span><span class="list-item-right">›</span></div>
+        <div class="settings-label">导出 <span class="pro-badge">PRO</span></div>
+        <div class="settings-item" style="color:#aaa;"><span>📥 词汇表（CSV）</span><span class="list-item-right">›</span></div>
+        <div class="settings-item" style="color:#aaa;"><span>📥 摘录（TXT）</span><span class="list-item-right">›</span></div>
       </div>
       <div class="settings-section">
-        <div class="settings-item" style="color:#e53935;"><span>🚪 Вийти з акаунту</span></div>
-        <div class="settings-item" style="color:#e53935;"><span>⚠️ Видалити акаунт</span></div>
+        <div class="settings-item" style="color:#e53935;"><span>🚪 退出登录</span></div>
+        <div class="settings-item" style="color:#e53935;"><span>⚠️ 删除账户</span></div>
       </div>
-      <div style="font-size:11px;color:#ccc;text-align:center;padding:16px 0;">LireLibre v1.0.0 · Політика конфіденційності · Угода</div>
+      <div style="font-size:11px;color:#ccc;text-align:center;padding:16px 0;">LireLibre v1.0.0 · 隐私政策 · 用户协议</div>
     </div>
     <div class="bottom-nav">
-      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>Бібліотека</div>
-      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>Словник</div>
-      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>Цитати</div>
-      <div class="nav-item active" onclick="go('screen-settings')"><span class="icon">⚙️</span>Налаштування</div>
+      <div class="nav-item" onclick="go('screen-library')"><span class="icon">📚</span>书库</div>
+      <div class="nav-item" onclick="go('screen-dictionary')"><span class="icon">📝</span>词汇</div>
+      <div class="nav-item" onclick="go('screen-quotes')"><span class="icon">💬</span>摘录</div>
+      <div class="nav-item active" onclick="go('screen-settings')"><span class="icon">⚙️</span>设置</div>
     </div>
   </div>
 
@@ -1073,31 +1073,31 @@
   <div class="screen" id="screen-import" style="flex-direction:column;">
     <div class="status-bar"><span>9:41</span><span>●●●</span></div>
     <div class="top-bar">
-      <span class="back" onclick="go('screen-library')">← Назад</span>
-      <h1>Додати книгу</h1>
+      <span class="back" onclick="go('screen-library')">← 返回</span>
+      <h1>添加书籍</h1>
     </div>
     <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
       <input type="file" id="file-input" accept=".epub,.pdf,.fb2,.mobi,.txt,.docx" style="display:none;" onchange="handleFileUpload(this)">
       <div id="drop-zone" style="width:100%;border:2px dashed #d0d0d0;border-radius:16px;padding:40px 20px;text-align:center;margin-bottom:24px;cursor:pointer;" onclick="document.getElementById('file-input').click()">
         <div style="font-size:48px;">📂</div>
-        <div style="font-size:16px;font-weight:600;margin-top:12px;">Оберіть файл</div>
+        <div style="font-size:16px;font-weight:600;margin-top:12px;">选择文件</div>
         <div style="font-size:13px;color:#999;margin-top:6px;">EPUB, PDF, FB2, MOBI, TXT, DOCX</div>
       </div>
       <div id="import-progress" style="display:none;width:100%;margin-bottom:16px;">
-        <div style="font-size:13px;color:#333;margin-bottom:8px;" id="import-filename">Завантаження...</div>
+        <div style="font-size:13px;color:#333;margin-bottom:8px;" id="import-filename">上传中...</div>
         <div style="height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden;">
           <div id="import-bar" style="height:100%;background:#5C6BC0;border-radius:3px;width:0%;transition:width 0.1s;"></div>
         </div>
       </div>
       <div id="import-success" style="display:none;width:100%;background:#E8F5E9;border-radius:12px;padding:16px;text-align:center;margin-bottom:16px;">
         <div style="font-size:24px;">✅</div>
-        <div style="font-size:14px;font-weight:600;color:#2E7D32;margin-top:6px;">Книгу додано до бібліотеки!</div>
+        <div style="font-size:14px;font-weight:600;color:#2E7D32;margin-top:6px;">书籍已添加到书库！</div>
         <div style="font-size:12px;color:#999;margin-top:4px;" id="import-success-name"></div>
       </div>
-      <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">Вибрати з файлів</button>
-      <button class="btn btn-secondary" style="margin-top:8px;" onclick="document.getElementById('file-input').click()">Відкрити з іншого застосунку</button>
+      <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">从文件中选择</button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="document.getElementById('file-input').click()">从其他应用打开</button>
       <div style="margin-top:24px;text-align:center;">
-        <div style="font-size:12px;color:#ccc;margin-bottom:8px;">Підтримувані формати</div>
+        <div style="font-size:12px;color:#ccc;margin-bottom:8px;">支持的格式</div>
         <div class="chips" style="justify-content:center;">
           <span class="chip">EPUB</span><span class="chip">PDF</span><span class="chip">FB2</span><span class="chip">MOBI</span><span class="chip">TXT</span><span class="chip">DOCX</span>
         </div>
@@ -1115,35 +1115,35 @@
       <div class="paywall-hero">
         <div class="paywall-icon">⭐</div>
         <div class="paywall-title">LireLibre Pro</div>
-        <div class="paywall-sub">Читайте без обмежень</div>
+        <div class="paywall-sub">无限制阅读</div>
       </div>
       <div class="feature-list">
-        <div class="feature-item"><span class="check">✓</span> Необмежена бібліотека книг</div>
-        <div class="feature-item"><span class="check">✓</span> Необмежений словник і цитатник</div>
-        <div class="feature-item"><span class="check">✓</span> Хмарна синхронізація між пристроями</div>
-        <div class="feature-item"><span class="check">✓</span> Розширений переклад з прикладами</div>
-        <div class="feature-item"><span class="check">✓</span> Теми Sepia та OLED Black</div>
-        <div class="feature-item"><span class="check">✓</span> Статистика читання</div>
-        <div class="feature-item"><span class="check">✓</span> Експорт словника і цитат</div>
+        <div class="feature-item"><span class="check">✓</span> 无限书库</div>
+        <div class="feature-item"><span class="check">✓</span> 无限词汇表和摘录</div>
+        <div class="feature-item"><span class="check">✓</span> 跨设备云端同步</div>
+        <div class="feature-item"><span class="check">✓</span> 含例句的高级翻译</div>
+        <div class="feature-item"><span class="check">✓</span> Sepia 和 OLED 黑色主题</div>
+        <div class="feature-item"><span class="check">✓</span> 阅读统计</div>
+        <div class="feature-item"><span class="check">✓</span> 导出 словника і цитат</div>
       </div>
       <div class="plan-cards">
         <div class="plan-card" onclick="selectPlan(this)">
-          <div class="plan-period">Місяць</div>
+          <div class="plan-period">每月</div>
           <div class="plan-price">$4.99</div>
         </div>
         <div class="plan-card selected" onclick="selectPlan(this)">
-          <div class="plan-period">Рік</div>
+          <div class="plan-period">每年</div>
           <div class="plan-price">$29.99</div>
-          <div class="plan-note">Економія 50%</div>
+          <div class="plan-note">节省50%</div>
         </div>
       </div>
-      <button class="btn btn-primary" style="margin-top:8px;">Спробувати безкоштовно 7 днів</button>
-      <div style="font-size:11px;color:#ccc;text-align:center;margin-top:12px;">Скасувати можна будь-коли · Відновити покупку</div>
+      <button class="btn btn-primary" style="margin-top:8px;">免费试用7天</button>
+      <div style="font-size:11px;color:#ccc;text-align:center;margin-top:12px;">随时可取消 · 恢复购买</div>
     </div>
   </div>
 
   <!-- Floating quote button + toast (global, inside .phone) -->
-  <button class="sel-float" id="sel-float" onclick="saveQuote()">💬 Зберегти до цитатника</button>
+  <button class="sel-float" id="sel-float" onclick="saveQuote()">💬 保存到摘录</button>
   <div class="toast" id="toast"></div>
 
   <!-- ══ SHEETS / OVERLAYS ══ -->
@@ -1153,12 +1153,12 @@
     <div class="sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
       <div class="sheet-word">зоране</div>
-      <div class="sheet-transcr">/zoˈranɛ/ · дієприкметник</div>
+      <div class="sheet-transcr">/zoˈranɛ/ · 分词</div>
       <div class="sheet-translate">ploughed, tilled</div>
       <div class="sheet-context">«...він дивився на зоране поле, що лежало перед ним широко й темно...»</div>
       <div class="sheet-actions">
-        <button class="sheet-btn" style="background:#5C6BC0;color:#fff;" onclick="hideSheet('sheet-word')">+ До словника</button>
-        <button class="sheet-btn" style="background:#f5f5f5;" onclick="hideSheet('sheet-word')">Копіювати</button>
+        <button class="sheet-btn" style="background:#5C6BC0;color:#fff;" onclick="hideSheet('sheet-word')">+ 加入词汇表</button>
+        <button class="sheet-btn" style="background:#f5f5f5;" onclick="hideSheet('sheet-word')">复制</button>
       </div>
     </div>
   </div>
@@ -1168,10 +1168,10 @@
     <div class="sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
       <div style="display:flex;flex-direction:column;gap:2px;">
-        <div class="list-item"><span class="list-item-icon">📑</span><div class="list-item-body"><div class="list-item-title">Зміст</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon">🔖</span><div class="list-item-body"><div class="list-item-title">Закладки</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon">🔍</span><div class="list-item-body"><div class="list-item-title">Пошук у книзі</div></div><span class="list-item-right">›</span></div>
-        <div class="list-item"><span class="list-item-icon">⚙️</span><div class="list-item-body"><div class="list-item-title">Налаштування читання</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">📑</span><div class="list-item-body"><div class="list-item-title">目录</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">🔖</span><div class="list-item-body"><div class="list-item-title">书签</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">🔍</span><div class="list-item-body"><div class="list-item-title">书内搜索</div></div><span class="list-item-right">›</span></div>
+        <div class="list-item"><span class="list-item-icon">⚙️</span><div class="list-item-body"><div class="list-item-title">阅读设置</div></div><span class="list-item-right">›</span></div>
         <div class="list-item" onclick="go('screen-highlights');hideSheet('sheet-reader-menu')"><span class="list-item-icon">🖊️</span><div class="list-item-body"><div class="list-item-title">Highlights (8)</div></div><span class="list-item-right">›</span></div>
       </div>
     </div>
@@ -1268,7 +1268,7 @@
     list.prepend(card);
     selFloat.classList.remove('active');
     window.getSelection().removeAllRanges();
-    showToast('Цитату збережено до цитатника ✓');
+    showToast('摘录已保存 ✓');
   }
 
   // ── Theme toggle ──
@@ -1276,7 +1276,7 @@
   function setTheme() {
     isDark = !isDark;
     document.querySelector('.phone').classList.toggle('dark', isDark);
-    document.getElementById('theme-label').textContent = isDark ? '🌙 Dark →' : '☀️ Light →';
+    document.getElementById('theme-label').textContent = isDark ? '🌙 深色 →' : '☀️ 浅色 →';
   }
 
   function showToast(msg) {
